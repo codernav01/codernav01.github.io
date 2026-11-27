@@ -10,7 +10,7 @@ A static GitHub Pages portfolio presenting Navjot Singh's data analytics, busine
 - `style.css` — responsive styling and accessibility refinements.
 - `Navjot-Singh-Resume.pdf` — downloadable résumé used by the site's résumé links.
 - `latest-medium.json` — latest non-featured Medium article displayed on the site.
-- `banking-financial-performance-2020-2025.html` — portfolio overview of the M.Com banking dissertation.
+- `banking-financial-performance-2020-2025.html` — portfolio overview of the M.Com banking dissertation.\n- `trustworthy-ai-fraud-detection.html` — detailed research-in-progress page for the explainable and calibrated financial fraud decision-support framework.
 - `assets/research/Comparative_Financial_Performance_of_Public_and_Private_Sector_Banks_India_2020-2025.pdf` — original 92-page dissertation PDF.
 - `.github/workflows/update-medium-latest.yml` — scheduled Medium RSS refresh (every six hours) and manual refresh.
 - `sitemap.xml` and `robots.txt` — basic search-engine discovery files.
