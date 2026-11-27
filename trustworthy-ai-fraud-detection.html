@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research in progress: an explainable and calibrated Trustworthy AI decision-support framework for credit-card fraud detection by Navjot Singh.">
+<meta name="theme-color" content="#101214">
+<meta name="author" content="Navjot Singh">
+<link rel="canonical" href="https://codernav01.github.io/trustworthy-ai-fraud-detection.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Trustworthy AI for Financial Fraud Detection | Navjot Singh">
+<meta property="og:description" content="An explainable and calibrated decision-support framework for credit-card fraud transactions. Research in progress.">
+<meta property="og:image" content="https://codernav01.github.io/assets/research-fraud-detection.svg">
+<title>Trustworthy AI for Financial Fraud Detection | Navjot Singh</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.research-hero{padding:78px 0 60px;border-bottom:1px solid var(--line)}
+.research-hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:42px;align-items:center}
+.research-hero h1{font:700 clamp(39px,5.1vw,65px)/1.06 var(--display);letter-spacing:-2.8px;max-width:760px;margin:15px 0 20px}
+.research-hero h1 em{font-style:normal;color:var(--lime)}
+.research-lead{max-width:720px;color:var(--muted);font-size:16px;line-height:1.85;margin:0}
+.research-status{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #8b754e;background:#2b261c;color:#f0d7ab;font:10px var(--mono);letter-spacing:1px}
+.research-status i{width:7px;height:7px;border-radius:50%;background:#e5bd73;box-shadow:0 0 0 4px #e5bd731b}
+.research-visual{background:#111a25;border:1px solid #394b5d;overflow:hidden;box-shadow:0 22px 55px #0005}
+.research-visual img{display:block;width:100%;height:auto}
+.research-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.research-meta span{font:9px var(--mono);letter-spacing:.6px;color:#d5d9e2;border:1px solid #424852;padding:7px 9px}
+.research-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.research-actions .btn-quiet{border-color:#46516a}
+.research-section{padding:76px 0;border-bottom:1px solid var(--line)}
+.research-section.alt{background:#171b21}
+.research-section .section-top{margin-bottom:34px}
+.research-section h2{font:650 clamp(29px,3.3vw,42px)/1.12 var(--display);letter-spacing:-1.5px;margin:0 0 15px}
+.research-section h2 em{font-style:normal;color:var(--lime)}
+.research-copy{max-width:850px;color:#b8bbc0;font-size:14px;line-height:1.9}
+.research-copy p{margin:0 0 15px}
+.research-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:27px 0}
+.research-kpi{padding:20px;background:#1a2029;border:1px solid var(--line)}
+.research-kpi span{display:block;font:9px var(--mono);letter-spacing:.9px;color:var(--lime)}
+.research-kpi strong{display:block;font:700 clamp(25px,3vw,36px) var(--display);letter-spacing:-1px;margin:9px 0 3px}
+.research-kpi small{font-size:10px;color:var(--muted)}
+.research-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.research-panel{padding:24px;background:#1b2028;border:1px solid var(--line)}
+.research-panel h3{font:600 18px var(--display);margin:0 0 12px}
+.research-panel p{font-size:12px;line-height:1.8;color:#b8bbc0;margin:0}
+.research-panel ul{padding-left:18px;margin:9px 0 0;color:#c8ccd2;font-size:12px;line-height:1.95}
+.research-table-wrap{overflow-x:auto;border:1px solid var(--line);margin-top:22px}
+.research-table{border-collapse:collapse;width:100%;min-width:620px;font-size:12px}
+.research-table th,.research-table td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+.research-table th{font:9px var(--mono);letter-spacing:.8px;color:var(--lime);background:#1b2028}
+.research-table td{color:#c8ccd2;line-height:1.65}
+.research-table tr:last-child td{border-bottom:0}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:stage;margin-top:28px}
+.pipeline-step{counter-increment:stage;min-height:132px;padding:18px;background:#1b2028;border:1px solid var(--line);position:relative}
+.pipeline-step:before{content:"0" counter(stage);font:10px var(--mono);color:var(--lime)}
+.pipeline-step strong{display:block;font:600 14px var(--display);margin:12px 0 6px}
+.pipeline-step span{font-size:10px;color:var(--muted);line-height:1.6;display:block}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.method-card{padding:22px;background:#1b2028;border:1px solid var(--line)}
+.method-card span{font:9px var(--mono);color:var(--lime);letter-spacing:.8px}
+.method-card h3{font:600 18px var(--display);margin:10px 0}
+.method-card p{font-size:11px;color:#b8bbc0;line-height:1.7;margin:0}
+.risk-level{display:grid;grid-template-columns:110px 1fr 1.1fr;gap:14px;padding:16px 18px;align-items:center;background:#1b2028;border:1px solid var(--line);margin-top:9px}
+.risk-level strong{font:600 13px var(--display)}
+.risk-level span,.risk-level p{font-size:11px;color:#b8bbc0;line-height:1.7;margin:0}
+.risk-pill{display:inline-block;font:9px var(--mono);letter-spacing:.7px;padding:6px 8px;border:1px solid}
+.low .risk-pill{color:#a8d5b0;border-color:#547b5a;background:#17251d}
+.medium .risk-pill{color:#e9cb8c;border-color:#927744;background:#292318}
+.high .risk-pill{color:#f0a0a7;border-color:#96505c;background:#2a1c23}
+.integrity-callout{padding:22px 24px;background:#252b35;border-left:3px solid var(--sand);margin-top:22px}
+.integrity-callout strong{display:block;font:10px var(--mono);letter-spacing:1px;color:#f0d7ab;margin-bottom:9px}
+.integrity-callout p{font-size:12px;line-height:1.8;color:#c4c8cf;margin:0}
+.progress-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.progress-box{padding:23px;border:1px solid var(--line);background:#1b2028}
+.progress-box h3{font:600 17px var(--display);margin:0 0 13px}
+.progress-box ul{margin:0;padding-left:18px;color:#c1c6cf;font-size:11px;line-height:1.95}
+.progress-box.done{border-top:3px solid #7baf8c}
+.progress-box.pending{border-top:3px solid #d4ad69}
+.limit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.limit-card{padding:19px;background:#1b2028;border:1px solid var(--line)}
+.limit-card strong{font:600 13px var(--display);display:block;margin-bottom:8px}
+.limit-card p{font-size:11px;line-height:1.7;color:#afb5bf;margin:0}
+.references{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.references a{padding:15px;border:1px solid var(--line);background:#1b2028;font-size:11px;line-height:1.65;color:#c5ccd6}
+.references a:hover{border-color:var(--lime);color:var(--lime)}
+.references small{display:block;color:#929ba8;font:9px var(--mono);margin-top:5px}
+.research-footer{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-top:25px}
+.research-footer a{font-size:12px;color:var(--lime);font-weight:700}
+@media(max-width:850px){.research-hero-grid{grid-template-columns:1fr}.research-visual{max-width:650px}.research-kpis{grid-template-columns:repeat(2,1fr)}.pipeline{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.research-hero{padding-top:48px}.research-grid-2,.method-grid,.progress-columns,.limit-grid,.references{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 1fr}.risk-level{grid-template-columns:1fr;gap:6px}.research-footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <a class="brand" href="index.html" aria-label="Navjot Singh home">nav<span>.</span></a>
+  <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="#framework">Framework</a><a href="#methodology">Methodology</a><a href="#status">Status</a></nav>
+  <a class="header-resume" href="Navjot-Singh-Resume.pdf" target="_blank" rel="noopener">Resume <span>↗</span></a>
+</header>
+<main id="main">
+<section class="section-wrap research-hero">
+ <div class="research-hero-grid">
+  <div>
+   <p class="eyebrow">RESEARCH / TRUSTWORTHY ARTIFICIAL INTELLIGENCE</p>
+   <span class="research-status"><i></i> RESEARCH IN PROGRESS · WORKING PAPER</span>
+   <h1>Trustworthy AI for <em>Financial Fraud Detection</em></h1>
+   <p class="research-lead">An explainable and calibrated decision-support framework for credit-card transactions—combining cost-sensitive fraud prediction, SHAP explanations, probability calibration and human-reviewed risk categories.</p>
+   <div class="research-meta"><span>NAVJOT SINGH</span><span>INDEPENDENT RESEARCHER</span><span>MANUSCRIPT · SEPTEMBER 2026</span><span>ULB / WORLDLINE BENCHMARK</span></div>
+   <div class="research-actions"><a class="btn btn-primary" href="#overview">Explore research <span>↓</span></a><a class="btn btn-quiet" href="index.html#work">Back to portfolio <span>↗</span></a></div>
+  </div>
+  <div class="research-visual"><img src="assets/research-fraud-detection.svg" alt="Research concept illustration showing a fraud-risk dashboard, explainable AI, model calibration and research notes" width="900" height="720" fetchpriority="high"></div>
+ </div>
+</section>
+
+<section class="section-wrap research-section" id="overview">
+ <p class="eyebrow">01 / RESEARCH OVERVIEW</p>
+ <h2>From a fraud score to <em>an accountable decision.</em></h2>
+ <div class="research-copy">
+  <p>Financial fraud detection is a rare-event classification problem. A model can rank transactions effectively and still produce probabilities that are unreliable, explanations that are difficult to interpret, or alert volumes that overwhelm investigators. This research proposes a single decision-support framework that evaluates prediction quality together with explanation, calibration and operational usefulness.</p>
+  <p>The intended system does not treat an AI score as an autonomous decision. It presents a calibrated risk estimate, the main model-level explanation signals, the applicable risk band and a recommended review pathway so that an authorized analyst can inspect, override or escalate the recommendation.</p>
+ </div>
+ <div class="research-kpis">
+  <div class="research-kpi"><span>TRANSACTIONS</span><strong>284,807</strong><small>Canonical ULB benchmark</small></div>
+  <div class="research-kpi"><span>FRAUD CASES</span><strong>492</strong><small>Positive-class observations</small></div>
+  <div class="research-kpi"><span>FRAUD PREVALENCE</span><strong>0.1727%</strong><small>Severe class imbalance</small></div>
+  <div class="research-kpi"><span>LEGITIMATE : FRAUD</span><strong>≈578:1</strong><small>Approximate class ratio</small></div>
+ </div>
+ <div class="integrity-callout"><strong>EMPIRICAL INTEGRITY NOTE</strong><p>The manuscript reports verified dataset-level facts above. It does not yet report executed Logistic Regression, Random Forest or XGBoost test scores. Model-performance tables and result figures remain execution-ready templates; no confusion matrices, PR-AUC, MCC, Brier Score or SHAP case values are invented on this page.</p></div>
+</section>
+
+<section class="research-section alt">
+ <div class="section-wrap">
+  <p class="eyebrow">02 / PROBLEM & RESEARCH GAP</p>
+  <h2>Why prediction alone is <em>not enough.</em></h2>
+  <div class="research-grid-2">
+   <article class="research-panel"><h3>Operational problem</h3><p>False negatives can expose customers and institutions to fraud losses. Excessive false positives increase review cost, customer friction and analyst workload. A useful model must balance detection with the capacity to investigate alerts.</p></article>
+   <article class="research-panel"><h3>Trust problem</h3><p>High ranking performance does not guarantee calibrated probabilities. A probability score is not automatically a useful risk category, and a SHAP plot is not by itself proof of causal explanation or human usefulness.</p></article>
+  </div>
+  <div class="research-copy" style="margin-top:22px"><p><strong>Research gap identified in the manuscript:</strong> many studies examine classification performance, explanation, probability calibration or operational decision support separately. This work aims to integrate those layers in a leakage-controlled, reproducible workflow and evaluate explanation coverage and stability rather than assuming that a visual explanation is sufficient.</p></div>
+ </div>
+</section>
+
+<section class="section-wrap research-section">
+ <p class="eyebrow">03 / OBJECTIVES & RESEARCH QUESTIONS</p>
+ <h2>Four questions guide the <em>investigation.</em></h2>
+ <div class="research-grid-2">
+  <article class="research-panel"><h3>RQ1 · Detection performance</h3><p>Among Logistic Regression, Random Forest and XGBoost, which model provides the strongest fraud-detection performance under severe class imbalance, primarily by PR-AUC and MCC?</p></article>
+  <article class="research-panel"><h3>RQ2 · Explainability</h3><p>What global and local patterns are revealed by SHAP, and can transaction-level explanations be generated consistently without treating attribution as causality?</p></article>
+  <article class="research-panel"><h3>RQ3 · Probability calibration</h3><p>To what extent do sigmoid (Platt-style) and isotonic calibration improve probability reliability, as measured by reliability diagrams and Brier Score?</p></article>
+  <article class="research-panel"><h3>RQ4 · Risk-based support</h3><p>How can calibrated probabilities be translated into Low, Medium and High risk categories while balancing fraud capture, false positives and analyst review load?</p></article>
+ </div>
+</section>
+
+<section class="research-section alt" id="methodology">
+ <div class="section-wrap">
+  <p class="eyebrow">04 / DATA & RESEARCH METHODOLOGY</p>
+  <h2>A leakage-controlled <em>experimental design.</em></h2>
+  <div class="research-grid-2">
+   <article class="research-panel"><h3>Dataset profile</h3><p>The study specifies the ULB / Worldline credit-card fraud benchmark: 284,807 transactions over two days in September 2013, with 492 fraudulent transactions. The 31 columns comprise Time, Amount, Class and 28 anonymized PCA components (V1–V28).</p></article>
+   <article class="research-panel"><h3>Data-quality principles</h3><ul><li>Validate schema and binary target.</li><li>Report missingness and duplicate rows before action.</li><li>Do not delete repeated transactions without confirming their meaning.</li><li>Fit scaling for Time and Amount on training data only.</li><li>Keep all train-derived transformations inside the pipeline.</li></ul></article>
+  </div>
+  <div class="pipeline" aria-label="Research pipeline">
+   <div class="pipeline-step"><strong>Data validation</strong><span>Schema, target, missingness, duplicates and prevalence checks</span></div>
+   <div class="pipeline-step"><strong>Stratified partitioning</strong><span>Train 60% · Calibration 15% · Validation 10% · Test 15%</span></div>
+   <div class="pipeline-step"><strong>Model tuning</strong><span>Five-fold stratified cross-validation, with PR-AUC as primary score</span></div>
+   <div class="pipeline-step"><strong>Candidate selection</strong><span>Compare PR-AUC and MCC; freeze the model structure</span></div>
+   <div class="pipeline-step"><strong>Probability calibration</strong><span>Fit sigmoid and isotonic calibrators on the calibration split</span></div>
+   <div class="pipeline-step"><strong>Validation policy</strong><span>Select calibration method, operating threshold and risk thresholds</span></div>
+   <div class="pipeline-step"><strong>Final test</strong><span>Evaluate once on the untouched test partition</span></div>
+   <div class="pipeline-step"><strong>Explain & report</strong><span>SHAP diagnostics, risk metrics and auditable analyst record</span></div>
+  </div>
+  <div class="integrity-callout"><strong>REPRODUCIBILITY CONTROLS</strong><p>The manuscript specifies a 60/15/10/15 stratified split, five-fold StratifiedKFold within the training portion, and random seed 42 for the primary run. Hyperparameter tuning, calibrator fitting, threshold selection and final test evaluation are deliberately separated to reduce leakage and optimistic evaluation.</p></div>
+ </div>
+</section>
+
+<section class="section-wrap research-section" id="framework">
+ <p class="eyebrow">05 / CANDIDATE MODELS & TRUST LAYERS</p>
+ <h2>Three model families. <em>One trust framework.</em></h2>
+ <div class="method-grid">
+  <article class="method-card"><span>MODEL 01</span><h3>Logistic Regression</h3><p>Interpretable linear baseline with L1/L2 regularization search and class_weight='balanced'.</p></article>
+  <article class="method-card"><span>MODEL 02</span><h3>Random Forest</h3><p>Nonlinear tree ensemble with balanced_subsample weighting and controlled tree complexity.</p></article>
+  <article class="method-card"><span>MODEL 03</span><h3>XGBoost</h3><p>Boosted-tree candidate using scale_pos_weight calculated from the training class ratio.</p></article>
+ </div>
+ <div class="research-grid-2" style="margin-top:14px">
+  <article class="research-panel"><h3>Explainability · SHAP</h3><p>Global mean-absolute attribution and beeswarm views are paired with local waterfall explanations for four case types: correctly detected fraud, missed/low-score fraud, high-score legitimate transaction and low-risk legitimate transaction. Coverage and top-k attribution stability are proposed as diagnostics.</p></article>
+  <article class="research-panel"><h3>Calibration · Brier Score</h3><p>Raw probabilities are compared with sigmoid and isotonic calibration. The validation partition selects the calibration method using Brier Score and reliability-curve behaviour; the final test set is not used to fit the calibrator.</p></article>
+ </div>
+ <div class="research-copy" style="margin-top:22px"><p><strong>Important interpretation boundary:</strong> V1–V28 are anonymized PCA components. SHAP can describe how those latent components influence the fitted model, but it cannot recover original merchant, customer or transaction semantics. Feature attribution is not causal evidence.</p></div>
+</section>
+
+<section class="research-section alt">
+ <div class="section-wrap">
+  <p class="eyebrow">06 / RISK CATEGORIZATION & HUMAN OVERSIGHT</p>
+  <h2>Model output becomes <em>review evidence.</em></h2>
+  <div class="research-copy"><p>Calibrated probabilities are assigned to three operational bands using thresholds selected from validation data. The manuscript's default target values are proof-of-concept parameters, not universal financial-institution cut-offs.</p></div>
+  <div class="risk-level low"><strong><span class="risk-pill">LOW RISK</span></strong><span>Probability below the medium threshold</span><p>Allow or monitor under ordinary controls, subject to independent business rules.</p></div>
+  <div class="risk-level medium"><strong><span class="risk-pill">MEDIUM RISK</span></strong><span>Between the medium and high thresholds</span><p>Step-up verification or assignment to an analyst review queue.</p></div>
+  <div class="risk-level high"><strong><span class="risk-pill">HIGH RISK</span></strong><span>At or above the high-risk threshold</span><p>Priority human review or stronger verification; the model score alone should not trigger irreversible adverse action.</p></div>
+  <div class="integrity-callout"><strong>HUMAN-IN-THE-LOOP PRINCIPLE</strong><p>The analyst-facing record should include calibrated probability, risk band, positive and negative SHAP contributions, model and threshold versions, recommended action, analyst disposition, override rationale and timestamps. Human review and traceable decision records are part of the proposed architecture—not optional decorations.</p></div>
+ </div>
+</section>
+
+<section class="section-wrap research-section">
+ <p class="eyebrow">07 / EVALUATION SCORECARD</p>
+ <h2>Performance, reliability and <em>workload.</em></h2>
+ <div class="research-table-wrap">
+  <table class="research-table">
+   <thead><tr><th>EVALUATION DIMENSION</th><th>MEASURES IN THE MANUSCRIPT</th><th>WHAT IT CHECKS</th></tr></thead>
+   <tbody>
+    <tr><td>Discrimination</td><td>PR-AUC / Average Precision, ROC-AUC</td><td>Ability to rank fraud cases, with PR-AUC emphasized for the rare positive class.</td></tr>
+    <tr><td>Classification trade-off</td><td>Precision, Recall, F1, MCC, FPR, confusion matrix</td><td>Missed fraud versus false-alert burden at the selected operating threshold.</td></tr>
+    <tr><td>Probability reliability</td><td>Brier Score, reliability diagrams</td><td>Whether predicted probabilities align with observed fraud frequency.</td></tr>
+    <tr><td>Risk operations</td><td>High-Risk Recall, High-Risk FPR, Medium+High Fraud Capture, Review Load</td><td>How much fraud enters review and how much operational/customer burden the queue creates.</td></tr>
+    <tr><td>Explanation diagnostics</td><td>Explanation Coverage, top-k SHAP stability</td><td>Whether explanations are produced consistently and important attributions persist across samples.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="research-section alt" id="status">
+ <div class="section-wrap">
+  <p class="eyebrow">08 / RESEARCH STATUS & NEXT STEPS</p>
+  <h2>What is defined—and what <em>still needs evidence.</em></h2>
+  <div class="progress-columns">
+   <article class="progress-box done"><h3>Defined in the working manuscript</h3><ul><li>Research problem, objectives and four research questions</li><li>ULB benchmark profile and dataset-level imbalance statistics</li><li>Candidate model families and class-weighting strategy</li><li>Leakage-controlled train/calibration/validation/test protocol</li><li>SHAP, calibration and Low/Medium/High risk framework</li><li>Human-oversight record and evaluation metric definitions</li></ul></article>
+   <article class="progress-box pending"><h3>Pending experimental execution</h3><ul><li>Run the companion Python experiment pipeline on the canonical creditcard.csv</li><li>Record dataset checksum, environment and package versions</li><li>Populate final-test model comparison and confusion matrices</li><li>Generate ROC, PR and calibration curves with Brier scores</li><li>Generate global/local SHAP plots and coverage/stability diagnostics</li><li>Populate risk-band results and add uncertainty intervals</li></ul></article>
+  </div>
+  <div class="integrity-callout"><strong>WHY RESULTS ARE NOT SHOWN YET</strong><p>The uploaded research manuscript explicitly states that the raw creditcard.csv was not supplied with the draft and that model-specific outputs have not been executed. The manuscript specifies a companion script named trustworthy_fraud_experiments.py, but that script and the raw dataset are not currently present in this portfolio repository. This page therefore reports the manuscript's verified dataset-level facts only and does not substitute published benchmark numbers for results from this experiment.</p></div>
+ </div>
+</section>
+
+<section class="section-wrap research-section">
+ <p class="eyebrow">09 / LIMITATIONS & FUTURE RESEARCH</p>
+ <h2>Responsible claims need <em>clear boundaries.</em></h2>
+ <div class="limit-grid">
+  <article class="limit-card"><strong>Historical data</strong><p>The benchmark covers two days in September 2013; it cannot represent all current fraud channels or long-term behaviour change.</p></article>
+  <article class="limit-card"><strong>Anonymized features</strong><p>PCA components V1–V28 restrict semantic interpretation and limit meaningful business explanations.</p></article>
+  <article class="limit-card"><strong>No institutional cost matrix</strong><p>Fraud losses, false-positive costs, analyst capacity and customer-friction costs are not supplied to optimize institution-specific thresholds.</p></article>
+  <article class="limit-card"><strong>Temporal robustness</strong><p>A two-day dataset cannot support a full concept-drift study or months/years of temporal validation.</p></article>
+  <article class="limit-card"><strong>Fairness evidence</strong><p>Protected attributes and meaningful original features are unavailable; absence of fairness evidence is not proof of fairness.</p></article>
+  <article class="limit-card"><strong>External validity</strong><p>Results on a public benchmark should not be transferred to another bank, market or fraud typology without local validation and recalibration.</p></article>
+ </div>
+ <div class="research-copy" style="margin-top:24px"><p>Future work in the manuscript includes newer multi-institution data, expected-loss optimization, additional model families, direct explanation-fidelity and analyst-usability studies, drift-aware recalibration, subgroup fairness evaluation, and security testing of analyst-facing explanations.</p></div>
+</section>
+
+<section class="research-section alt">
+ <div class="section-wrap">
+  <p class="eyebrow">10 / SELECTED REFERENCES</p>
+  <h2>Research foundations & <em>governance context.</em></h2>
+  <div class="references">
+   <a href="https://doi.org/10.1057/s41599-024-03606-0" target="_blank" rel="noopener noreferrer">Hernandez Aros et al. (2024) · Financial fraud detection through the application of machine learning techniques: a literature review.<small>Humanities and Social Sciences Communications · DOI 10.1057/s41599-024-03606-0</small></a>
+   <a href="https://doi.org/10.1049/iet-ifs.2018.5322" target="_blank" rel="noopener noreferrer">Dal Pozzolo et al. · Practitioner-oriented work on real-world credit-card fraud detection.<small>Research context on class imbalance, drift and operational constraints</small></a>
+   <a href="https://doi.org/10.1007/s10462-024-10854-8" target="_blank" rel="noopener noreferrer">Černevičienė & Kabašinskas (2024) · Explainable artificial intelligence in finance: a systematic literature review.<small>Artificial Intelligence Review · DOI 10.1007/s10462-024-10854-8</small></a>
+   <a href="https://doi.org/10.1007/s10462-026-11516-7" target="_blank" rel="noopener noreferrer">Zafar & Wu (2026) · Methodological challenges in explainable AI for fraud detection: a systematic literature review.<small>Artificial Intelligence Review · DOI 10.1007/s10462-026-11516-7</small></a>
+   <a href="https://doi.org/10.1145/3292500.3330741" target="_blank" rel="noopener noreferrer">Lundberg & Lee (2017) · A Unified Approach to Interpreting Model Predictions.<small>SHAP / additive feature attribution foundations</small></a>
+   <a href="https://doi.org/10.6028/NIST.AI.100-1" target="_blank" rel="noopener noreferrer">NIST (2023) · Artificial Intelligence Risk Management Framework (AI RMF 1.0).<small>Trustworthiness, transparency, measurement and governance context</small></a>
+  </div>
+  <div class="research-footer"><a href="index.html#work">← Back to selected projects</a><a href="index.html#contact">Contact for research discussion ↗</a></div>
+  <p style="font:9px var(--mono);color:#838991;margin-top:35px">STATUS: RESEARCH IN PROGRESS · WORKING MANUSCRIPT · MODEL RESULTS AWAIT EXPERIMENTAL EXECUTION</p>
+ </div>
+</section>
+</main>
+</body>
+</html>
