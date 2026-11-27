@@ -63,3 +63,48 @@
  .approach-foot p{text-align:left;margin-top:8px}
  .approach-heading h2{font-size:clamp(34px,8vw,47px)}
 }
+
+
+/* Certifications & credentials — added as a self-contained portfolio section */
+.credentials-section{padding-top:86px;padding-bottom:90px;border-top:1px solid var(--line)}
+.credentials-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:-5px 0 36px;padding:16px 18px;background:#171d25;border:1px solid #343e4c}
+.credentials-count{font:10px var(--mono);letter-spacing:1px;color:var(--lime);white-space:nowrap}
+.credentials-intro p{font-size:12px;color:#aeb8c7;margin:0;line-height:1.6}
+.credential-provider{margin:34px 0 0}
+.credential-provider-head{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:16px;padding:0 0 17px;border-bottom:1px solid #38414d}
+.credential-monogram{width:48px;height:48px;border:1px solid #4b596b;border-radius:12px;display:grid;place-items:center;background:#1b2430;color:#e9eff8;font:700 20px var(--display);letter-spacing:-.7px}
+.microsoft-monogram,.microsoft-mark{color:#b8d5ff}
+.ibm-monogram,.ibm-mark{font:700 12px var(--mono);letter-spacing:-1px;color:#a8c6ff}
+.google-monogram,.google-mark{color:#c1d1e8}
+.hackerrank-monogram,.hackerrank-mark{color:#c5f36b}
+.other-monogram,.other-mark{color:#d3c0fa}
+.credential-overline{font:9px var(--mono);letter-spacing:1.1px;color:var(--lime);margin:0 0 4px}
+.credential-provider-head h3{font:650 23px var(--display);margin:0;color:#f2f1eb}
+.credential-domain{font-size:11px;color:#99a4b2;margin:3px 0 0}
+.credential-provider-count{font:9px var(--mono);letter-spacing:.7px;color:#9eabbc;border:1px solid #3e4958;padding:7px 9px}
+.credential-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+.credential-card{position:relative;display:flex;flex-direction:column;min-height:245px;padding:20px 21px 18px;background:linear-gradient(155deg,#1c232c,#171c23);border:1px solid #36414f;border-radius:12px;transition:transform .2s,border-color .2s,background .2s}
+.credential-card:hover{transform:translateY(-3px);border-color:#7186a5;background:linear-gradient(155deg,#202a36,#181f28)}
+.credential-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.credential-type{font:9px var(--mono);letter-spacing:.8px;color:#a8b8cb}
+.credential-mark{display:grid;place-items:center;width:30px;height:30px;border:1px solid #46566a;border-radius:8px;font:700 12px var(--display)}
+.credential-card h4{font:650 18px/1.3 var(--display);color:#f3f2ed;margin:14px 0 6px;letter-spacing:-.25px}
+.credential-issuer{font-size:11px;color:#c2cbd7;margin:0 0 10px}
+.credential-date{font-size:10px;line-height:1.55;color:#a0acbb;margin:0 0 14px}
+.credential-date strong{color:#cfd6df;font-weight:600}
+.credential-skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.credential-skills span{font:9px var(--mono);color:#c0cbd8;background:#252f3c;border:1px solid #3c4b5e;border-radius:5px;padding:5px 7px}
+.credential-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid #35404d;color:var(--lime);font:600 11px var(--mono);letter-spacing:.2px}
+.credential-link b{font-size:15px}
+.credential-link:hover{color:#e5f5bb}
+.credential-additional .credential-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.credentials-footnote{margin:28px 0 0;padding:16px 18px;border-left:2px solid #798ca6;background:#171d25;color:#9eacbd;font-size:10px;line-height:1.75}
+@media(max-width:700px){
+ .credentials-section{padding-top:70px;padding-bottom:70px}
+ .credentials-intro{align-items:flex-start;flex-direction:column;gap:7px}
+ .credential-provider-head{grid-template-columns:46px 1fr;gap:12px}
+ .credential-monogram{width:42px;height:42px}
+ .credential-provider-count{grid-column:2;justify-self:start}
+ .credential-grid,.credential-additional .credential-grid{grid-template-columns:1fr}
+ .credential-card{min-height:0}
+}
