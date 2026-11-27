@@ -10,4 +10,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>\n    <loc>https://codernav01.github.io/trustworthy-ai-fraud-detection.html</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>
+  <url>
+    <loc>https://codernav01.github.io/trustworthy-ai-fraud-detection.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
