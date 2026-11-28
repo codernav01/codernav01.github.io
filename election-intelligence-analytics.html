@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Navjot Singh">
+<meta name="description" content="Election Intelligence Analytics — a Python and MySQL case study comparing Tamil Nadu Assembly election datasets for 2021 and 2026 through geographic, constituency winner-transition and party vote-share analysis.">
+<meta name="theme-color" content="#101214">
+<link rel="canonical" href="https://codernav01.github.io/election-intelligence-analytics.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Election Intelligence Analytics — Tamil Nadu Election Data Case Study | Navjot Singh">
+<meta property="og:description" content="A neutral, evidence-led comparative analysis of constituency-level election datasets, regional seat distribution, winner transitions and party vote share.">
+<meta property="og:url" content="https://codernav01.github.io/election-intelligence-analytics.html">
+<title>Election Intelligence Analytics — Tamil Nadu Election Data Case Study | Navjot Singh</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--el-maroon:#7a344b;--el-maroon2:#4b2635;--el-gold:#d8b979;--el-ivory:#f0e8d9;--el-rose:#d8a5ac;--el-muted:#c0b5b2}
+.election-hero{padding:78px 0 60px;background:radial-gradient(ellipse at 78% 20%,#6f33472b,transparent 44%),radial-gradient(ellipse at 15% 100%,#c39a5320,transparent 48%);border-bottom:1px solid var(--line)}
+.el-hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:42px;align-items:center}
+.el-kicker,.el-eyebrow,.el-label,.el-meta,.el-tag,.el-small{font:9px var(--mono);letter-spacing:1.15px}
+.el-kicker,.el-eyebrow{color:var(--el-gold)}
+.el-hero-grid h1{font:700 clamp(42px,5.2vw,68px)/1.04 var(--display);letter-spacing:-2.8px;margin:17px 0 18px;max-width:800px}
+.el-hero-grid h1 em{font-style:normal;color:var(--el-gold)}
+.el-lead{max-width:730px;color:#c3c2c0;font-size:15px;line-height:1.9;margin:0}
+.el-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}
+.el-meta span{padding:7px 9px;border:1px solid #5c4650;color:#e5d9d4}
+.el-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}
+.el-btn{display:inline-flex;align-items:center;gap:13px;padding:12px 16px;border:1px solid #7d5c53;color:var(--el-ivory);font-size:11px;font-weight:700;border-radius:3px}
+.el-btn.primary{background:var(--el-gold);color:#231a18;border-color:var(--el-gold)}
+.el-btn:hover{transform:translateY(-2px);border-color:var(--el-gold)}
+.el-art{position:relative;min-height:330px;border:1px solid #5e424c;border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#281d27,#422737 54%,#17191e);display:flex;align-items:center;justify-content:center}
+.el-art:before,.el-art:after{content:"";position:absolute;border:1px solid #d8b97935;border-radius:50%;width:290px;height:290px}
+.el-art:after{width:220px;height:220px}
+.el-orbit{position:absolute;border:1px dashed #d8b97955;border-radius:50%;width:355px;height:355px;transform:rotate(-24deg)}
+.el-gridlines{position:absolute;inset:0;background:linear-gradient(#d8b9790c 1px,transparent 1px),linear-gradient(90deg,#d8b9790c 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(135deg,black,transparent 85%)}
+.el-number{position:absolute;font:10px var(--mono);letter-spacing:1px;color:#d8b979}
+.el-number.n1{top:18px;left:18px}.el-number.n2{bottom:18px;right:18px}
+.el-seats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(13,12px);gap:7px;transform:rotate(-8deg)}
+.el-seats i{width:11px;height:11px;border-radius:3px;background:#d8b979;box-shadow:0 0 12px #d8b97955}
+.el-seats i:nth-child(3n){background:#b76d7a}.el-seats i:nth-child(4n){background:#e8d9c4}.el-seats i:nth-child(7n){background:#8c6675}
+.el-art-caption{position:absolute;bottom:17px;left:20px;right:20px;display:flex;justify-content:space-between;color:#d9c6b5;font:8px var(--mono);letter-spacing:1px}
+.el-jump{position:sticky;top:76px;z-index:9;background:#111317ee;backdrop-filter:blur(12px);border-bottom:1px solid #3d3438}
+.el-jump-inner{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.el-jump a{flex:0 0 auto;padding:7px 10px;border:1px solid #54434a;border-radius:4px;color:#ded3cb;font:9px var(--mono)}
+.el-jump a:hover{border-color:var(--el-gold);color:var(--el-gold)}
+.el-section{padding:67px 0;border-bottom:1px solid var(--line)}
+.el-section.alt{background:#17191e}
+.el-section h2{font:650 clamp(28px,3.3vw,42px)/1.13 var(--display);letter-spacing:-1.3px;margin:0 0 14px}
+.el-section h2 em{font-style:normal;color:var(--el-gold)}
+.el-copy{max-width:940px;color:#c1bfc0;font-size:13px;line-height:1.9}
+.el-copy p{margin:0 0 13px}
+.el-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:25px 0 10px}
+.el-kpi{padding:19px;background:#211e24;border:1px solid #504047;border-radius:7px}
+.el-kpi span{display:block;color:var(--el-gold);font:9px var(--mono);letter-spacing:.8px}
+.el-kpi strong{display:block;font:700 clamp(23px,2.8vw,34px) var(--display);margin:8px 0 4px;color:var(--el-ivory)}
+.el-kpi small{font-size:10px;color:#b9b0ae;line-height:1.5}
+.el-note{padding:17px 20px;background:#2a2528;border-left:3px solid var(--el-gold);margin-top:19px}
+.el-note strong{display:block;color:var(--el-gold);font:9px var(--mono);letter-spacing:.9px;margin-bottom:7px}
+.el-note p{margin:0;color:#d0c7c2;font-size:11px;line-height:1.8}
+.el-two{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
+.el-panel{padding:20px;background:#211f24;border:1px solid #4c4046;border-radius:7px}
+.el-panel h3{font:650 16px var(--display);margin:0 0 10px;color:var(--el-ivory)}
+.el-panel p,.el-panel li{font-size:11px;line-height:1.8;color:#c1b8b5}
+.el-panel ul{padding-left:18px;margin:8px 0 0}
+.el-table-wrap{overflow-x:auto;border:1px solid #4b4045;border-radius:7px;margin-top:18px}
+.el-table{width:100%;min-width:640px;border-collapse:collapse;font-size:11px}
+.el-table th,.el-table td{text-align:left;padding:11px 13px;border-bottom:1px solid #3c3438;vertical-align:top}
+.el-table th{background:#30232b;color:var(--el-gold);font:9px var(--mono);letter-spacing:.7px}
+.el-table td{color:#d2c9c4;line-height:1.65}
+.el-table tr:last-child td{border-bottom:0}
+.el-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.el-step{padding:15px;background:#241f25;border:1px solid #51434a;border-radius:6px;min-height:105px}
+.el-step span{font:9px var(--mono);color:var(--el-gold)}
+.el-step strong{display:block;font:600 13px var(--display);margin:7px 0 4px;color:var(--el-ivory)}
+.el-step small{font-size:10px;line-height:1.6;color:#bdb3b0}
+.el-story{margin-top:27px;padding:23px;background:#1f1d22;border:1px solid #54434a;border-radius:8px}
+.el-story-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #4c3d44;padding-bottom:14px;margin-bottom:16px}
+.el-story-head span{font:9px var(--mono);letter-spacing:1px;color:var(--el-gold)}
+.el-story-head strong{font:600 13px var(--display);color:var(--el-ivory)}
+.el-story h3{font:650 21px var(--display);margin:0 0 8px;color:var(--el-ivory)}
+.el-story p{font-size:11px;line-height:1.8;color:#c2b9b5}
+.el-chart{display:grid;gap:11px;margin:20px 0}
+.el-bar-row{display:grid;grid-template-columns:130px 1fr 75px;gap:10px;align-items:center;font-size:10px;color:#d4cbc6}
+.el-track{height:12px;background:#383037;border-radius:2px;overflow:hidden}
+.el-fill{height:100%;background:linear-gradient(90deg,#7a344b,#d8b979);border-radius:2px}
+.el-fill.alt{background:linear-gradient(90deg,#9a5367,#d8a5ac)}
+.el-fill.light{background:linear-gradient(90deg,#957b68,#e8d9c4)}
+.el-val{text-align:right;font:10px var(--mono);color:var(--el-gold)}
+.el-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.el-split div{padding:17px;background:#2a2228;border:1px solid #604451}
+.el-split span{font:9px var(--mono);color:#d7a7ae;letter-spacing:.8px}
+.el-split strong{display:block;font:700 31px var(--display);color:var(--el-ivory);margin:5px 0}
+.el-split small{font-size:10px;color:#bdb1b0}
+.el-insight{margin-top:12px;padding:13px 15px;background:#2a2528;border-left:2px solid var(--el-gold);font-size:11px;line-height:1.8;color:#d1c7c1}
+.el-insight b{color:var(--el-gold)}
+.el-callout{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:20px}
+.el-callout article{padding:18px;background:#242027;border:1px solid #4f4048;border-radius:6px}
+.el-callout span{font:9px var(--mono);color:var(--el-gold)}
+.el-callout h3{font:650 14px var(--display);margin:8px 0;color:var(--el-ivory)}
+.el-callout p{font-size:10px;line-height:1.7;color:#c1b7b3;margin:0}
+.el-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.el-tags span,.el-tags a{font:9px var(--mono);padding:6px 8px;background:#2b252a;border:1px solid #55424b;color:#e0d1c8;border-radius:3px}
+.el-resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:19px}
+.el-resource{padding:18px;background:#211e23;border:1px solid #4b3d43;border-radius:6px}
+.el-resource strong{display:block;font:600 14px var(--display);color:var(--el-ivory)}
+.el-resource p{font-size:10px;line-height:1.7;color:#bdb3b0;margin:7px 0 12px}
+.el-resource a{font-size:10px;color:var(--el-gold);font-weight:700}
+.el-footer{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-top:26px}
+.el-footer a{font-size:11px;color:var(--el-gold)}
+.el-small{color:#968b8d}
+@media(max-width:900px){.el-hero-grid{grid-template-columns:1fr}.el-art{max-width:600px}.el-kpis{grid-template-columns:repeat(2,1fr)}.el-flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.el-two,.el-resource-grid{grid-template-columns:1fr}.el-callout{grid-template-columns:1fr}.el-jump{top:76px}.el-section{padding:52px 0}.el-footer{align-items:flex-start;flex-direction:column}.el-bar-row{grid-template-columns:95px 1fr 62px}.el-art{min-height:280px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+ <a class="brand" href="index.html" aria-label="Navjot Singh home">nav<span>.</span></a>
+ <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="#overview">Overview</a><a href="#data">Data</a><a href="#stories">Stories</a><a href="#sql">SQL</a><a href="#limitations">Limitations</a><a href="#resources">Resources</a></nav>
+ <a class="header-resume" href="Navjot-Singh-Resume.pdf" target="_blank" rel="noopener">Resume <span>↗</span></a>
+</header>
+<main id="main">
+<section class="section-wrap election-hero" id="top">
+ <div class="el-hero-grid">
+  <div>
+   <p class="el-kicker">PUBLIC DATA ANALYTICS / ELECTORAL RESEARCH / DATA STORYTELLING</p>
+   <h1>Election Intelligence <em>Analytics.</em></h1>
+   <p class="el-lead">Decoding the 2026 Tamil Nadu Assembly Election through a comparative analysis of constituency-level result datasets from 2021 and 2026. The project turns raw candidate records into structured geographic comparisons, winner-transition analysis and party vote-share stories using Python and MySQL—while keeping data gaps and methodological boundaries visible.</p>
+   <div class="el-meta"><span>NAVJOT SINGH</span><span>PYTHON / JUPYTER</span><span>MYSQL / SQL</span><span>3 SOURCE DATASETS</span><span>NEUTRAL DESCRIPTIVE ANALYSIS</span></div>
+   <div class="el-actions"><a class="el-btn primary" href="#overview">Explore research overview ↓</a><a class="el-btn" href="https://github.com/codernav01/Election-Intelligence-Analytics" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a></div>
+  </div>
+  <div class="el-art" role="img" aria-label="Abstract election data visualization with a field of constituency markers in burgundy, ivory and gold">
+   <div class="el-gridlines"></div><div class="el-orbit"></div><span class="el-number n1">TN / 2021—2026</span><span class="el-number n2">234 AC REFERENCE ROWS</span>
+   <div class="el-seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="el-art-caption"><span>GEOGRAPHIC STORY</span><span>FLIP STORY</span><span>VOTE SHARE</span></div>
+  </div>
+ </div>
+</section>
+<div class="el-jump"><div class="section-wrap el-jump-inner">
+ <a href="#overview">Executive Overview</a><a href="#business">Business Context</a><a href="#data">Data & Quality</a><a href="#workflow">Methodology</a><a href="#stories">Three Stories</a><a href="#sql">SQL Engineering</a><a href="#bi">BI Readiness</a><a href="#limitations">Limitations</a><a href="#resources">Resources</a>
+</div></div>
+
+<section class="section-wrap el-section" id="overview">
+ <p class="el-eyebrow">01 / EXECUTIVE OVERVIEW</p>
+ <h2>From election records to <em>clear, neutral stories.</em></h2>
+ <div class="el-copy">
+  <p>The project is framed around AtliQ Media, which is preparing a one-hour television programme about the 2026 Tamil Nadu Assembly Election. The editorial challenge is to make extensive constituency- and candidate-level results understandable through clean, fact-based analysis rather than opinion-led debate.</p>
+  <p>The analytical workflow compares candidate-level records for 2021 and 2026, enriches them with a constituency reference table, engineers candidate rankings and winning-margin features, explores three research stories in Python, and builds a MySQL analytics and dashboard-view layer.</p>
+  <p>This is a descriptive case study of the supplied datasets. It does not model voter motivation, predict future elections, measure demographic effects or establish why a party gained or lost a constituency.</p>
+ </div>
+ <div class="el-kpis">
+  <div class="el-kpi"><span>CANDIDATE-LEVEL ROWS</span><strong>8,489</strong><small>4,232 in 2021 + 4,257 in 2026</small></div>
+  <div class="el-kpi"><span>MASTER REFERENCE ROWS</span><strong>234</strong><small>AC numbers 1–234 in reference file</small></div>
+  <div class="el-kpi"><span>PYTHON NOTEBOOK</span><strong>264</strong><small>Notebook cells inspected</small></div>
+  <div class="el-kpi"><span>CORE STORIES</span><strong>03</strong><small>Geographic, Flip and Vote Share</small></div>
+  <div class="el-kpi"><span>ENGINEERED FIELDS</span><strong>21</strong><small>Columns in each election analysis dataset</small></div>
+  <div class="el-kpi"><span>SQL PROJECT PARTS</span><strong>09</strong><small>Parts 9–17 in the SQL script</small></div>
+  <div class="el-kpi"><span>DASHBOARD VIEWS</span><strong>08</strong><small>Reusable Power BI-ready SQL views</small></div>
+  <div class="el-kpi"><span>TECHNOLOGY STACK</span><strong>03</strong><small>Python · MySQL · Power BI-ready layer</small></div>
+ </div>
+ <div class="el-note"><strong>RECORD COUNT — READ THIS CORRECTLY</strong><p>8,489 is the sum of the two candidate-level datasets only. The 234-row constituency master is a separate reference dataset, making 8,723 rows across all three source tables if counted together. It is incorrect to call all 8,723 rows candidate records.</p></div>
+</section>
+
+<section class="el-section alt" id="business">
+ <div class="section-wrap">
+  <p class="el-eyebrow">02 / BUSINESS UNDERSTANDING</p>
+  <h2>The editorial problem <em>behind the analysis.</em></h2>
+  <div class="el-two">
+   <article class="el-panel"><h3>Business scenario</h3><p>AtliQ Media is preparing a one-hour programme on the 2026 Tamil Nadu Assembly Election. The intended format uses structured election data to explain the result through clear comparisons and visual stories.</p></article>
+   <article class="el-panel"><h3>Core problem</h3><p>Raw election tables contain thousands of candidate rows. Without consistent identifiers, quality checks, aggregation and a clear analytical framework, the underlying regional and constituency patterns are difficult to communicate.</p></article>
+   <article class="el-panel"><h3>Project objectives</h3><ul><li>Compare 2021 and 2026 candidate results.</li><li>Identify regional seat distribution and constituency winner changes.</li><li>Explore party-wise and regional vote-share patterns.</li><li>Build validated, reusable SQL views for reporting.</li><li>Translate findings into neutral, evidence-based stories.</li></ul></article>
+   <article class="el-panel"><h3>Scope boundaries</h3><ul><li>Included: Python cleaning, feature engineering, EDA, SQL validation, analytical queries and dashboard views.</li><li>Excluded: exit polls, opinion polls, sentiment, demographic assumptions, political predictions and voter-behaviour models.</li><li>Power BI is described as the downstream reporting layer; no PBIX dashboard file is present in the repository.</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="section-wrap el-section" id="data">
+ <p class="el-eyebrow">03 / DOMAIN & DATA UNDERSTANDING</p>
+ <h2>Three datasets. <em>Two election cycles.</em></h2>
+ <div class="el-copy"><p>The repository contains two candidate-level result files and one constituency master reference. Each election dataset contains eight original columns; the constituency master contains five reference fields.</p></div>
+ <div class="el-table-wrap"><table class="el-table">
+  <thead><tr><th>DATASET</th><th>INITIAL ROWS</th><th>COLUMNS</th><th>PURPOSE</th></tr></thead>
+  <tbody>
+   <tr><td>e1.csv · Election 2021</td><td>4,232</td><td>8</td><td>Candidate-level historical result records</td></tr>
+   <tr><td>e2.xlsx · Election 2026</td><td>4,257</td><td>8</td><td>Candidate-level comparison-period result records</td></tr>
+   <tr><td>e3.xlsx · Constituency Master</td><td>234</td><td>5</td><td>AC number, constituency, district, project region and reservation mapping</td></tr>
+  </tbody>
+ </table></div>
+ <div class="el-two">
+  <article class="el-panel"><h3>Candidate-level fields</h3><ul><li><b>constituency:</b> Assembly constituency label.</li><li><b>ac_number:</b> Assembly Constituency number; the strongest shared key.</li><li><b>candidate / party:</b> Candidate name and party label.</li><li><b>votes:</b> Candidate votes received.</li><li><b>turnout:</b> Constituency turnout field, missing in the 2026 file.</li><li><b>reserved / region:</b> Reservation and region fields used in the project.</li></ul></article>
+  <article class="el-panel"><h3>Master reference fields</h3><ul><li><b>ac_number:</b> Constituency identifier used for enrichment.</li><li><b>constituency:</b> Reference constituency name.</li><li><b>district:</b> District mapping.</li><li><b>region:</b> One of six project-defined editorial regions.</li><li><b>reserved:</b> GEN, SC or ST category.</li></ul></article>
+ </div>
+ <div class="el-note"><strong>DATA PROVENANCE & CLASSIFICATION</strong><p>The notebook documents the datasets as based on publicly available ECI records. The 2021 source is described as cleaned from Trivedi Centre for Political Data / Ashoka University data sourced from ECI; the 2026 source is described as sourced from the ECI results portal. The repository does not independently certify the original source files or licensing. The six regions—Chennai Metro, North, Central, Kongu, Delta and South—are project-defined editorial groupings, not official ECI classifications.</p></div>
+</section>
+
+<section class="el-section alt" id="workflow">
+ <div class="section-wrap">
+  <p class="el-eyebrow">04 / METHODOLOGY & ARCHITECTURE</p>
+  <h2>A reproducible workflow from <em>source to reporting layer.</em></h2>
+  <div class="el-flow">
+   <div class="el-step"><span>01 / DEFINE</span><strong>Business understanding</strong><small>Frame the AtliQ Media editorial challenge and three research stories.</small></div>
+   <div class="el-step"><span>02 / PROFILE</span><strong>Data understanding</strong><small>Load three files; inspect dimensions, fields, types and distributions.</small></div>
+   <div class="el-step"><span>03 / AUDIT</span><strong>Quality assessment</strong><small>Check missing values, duplicates, unique names, parties and invalid votes.</small></div>
+   <div class="el-step"><span>04 / CLEAN</span><strong>Data cleaning</strong><small>Trim text, standardise party labels, remove exact duplicates and validate fields.</small></div>
+   <div class="el-step"><span>05 / ENGINEER</span><strong>Feature engineering</strong><small>Calculate vote percentages, candidate ranks, winner/runner-up flags and margins.</small></div>
+   <div class="el-step"><span>06 / EXPLORE</span><strong>Exploratory analysis</strong><small>Review parties, seat distribution, competitiveness, reservation and regions.</small></div>
+   <div class="el-step"><span>07 / EXPORT</span><strong>Analysis-ready files</strong><small>Export 2021, 2026 and constituency master tables for SQL import.</small></div>
+   <div class="el-step"><span>08 / ENGINEER</span><strong>MySQL analytics</strong><small>Validate data, create reusable views, run research queries and prepare BI tables.</small></div>
+  </div>
+  <div class="el-two">
+   <article class="el-panel"><h3>Python implementation</h3><p>The committed Jupyter notebook contains 264 cells. Its eight main phases cover business understanding, data understanding, quality assessment, cleaning, feature engineering, EDA, research-question exploration and export of analysis-ready datasets. Libraries referenced in the notebook include Pandas, NumPy, Matplotlib and Seaborn.</p></article>
+   <article class="el-panel"><h3>MySQL implementation</h3><p>The SQL script documents Parts 9–17: database setup, import and initial validation, data validation, analytics views, advanced SQL, research-question analytics, dashboard views, performance optimization and final validation.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section-wrap el-section" id="quality">
+ <p class="el-eyebrow">05 / DATA QUALITY & VALIDATION</p>
+ <h2>What passed—and what <em>remains a limitation.</em></h2>
+ <div class="el-copy"><p>The notebook's initial profiling and final cleaning-validation outputs were inspected. Exact duplicate rows were zero in all three source tables, and no negative vote records were returned by the notebook's checks. However, the 2026 turnout field is entirely blank, and constituency names are not consistently represented across files.</p></div>
+ <div class="el-table-wrap"><table class="el-table">
+  <thead><tr><th>QUALITY CHECK</th><th>2021</th><th>2026</th><th>MASTER</th><th>INTERPRETATION</th></tr></thead>
+  <tbody>
+   <tr><td>Rows</td><td>4,232</td><td>4,257</td><td>234</td><td>Original source dimensions; retained after duplicate removal.</td></tr>
+   <tr><td>Missing turnout</td><td>0</td><td>4,257 (100%)</td><td>Not applicable</td><td>2026 turnout analysis is not supported.</td></tr>
+   <tr><td>Exact duplicate rows</td><td>0</td><td>0</td><td>0</td><td>Notebook duplicate check found none.</td></tr>
+   <tr><td>Unique constituency names</td><td>233</td><td>233</td><td>233</td><td>One fewer unique name than the 234 AC numbers.</td></tr>
+   <tr><td>Unique AC numbers</td><td>234</td><td>234</td><td>234</td><td>Number-based coverage appears across all 234 AC identifiers.</td></tr>
+   <tr><td>Unique party labels</td><td>109</td><td>105</td><td>—</td><td>Party-label counts differ across datasets.</td></tr>
+  </tbody>
+ </table></div>
+ <div class="el-note"><strong>IMPORTANT: 233 NAMES VS 234 AC NUMBERS</strong><p>The notebook reports 233 unique constituency names in both election files and the master table, while each contains 234 distinct AC numbers. It also reports 162 changed and 71 unchanged winners, which totals 233 name-matched comparisons. The page therefore does not claim 234 completed constituency-name matches. The notebook compares winners using constituency text, not AC number, so the unmatched/misspelled labels need a proper key-based reconciliation before the flip count is treated as a complete 234-seat comparison.</p></div>
+ <div class="el-note"><strong>2026 TURNOUT & SOURCE STATUS</strong><p>All 4,257 turnout values in the 2026 input are missing and were intentionally retained as missing. The project notes describe the 2026 data as prepared before ECI Form-20 final audited data was available. Therefore, the 2026 values are presented as the project's supplied dataset and exploratory calculations—not as final audited election results. Vote-based analysis can still be described within that scope.</p></div>
+</section>
+
+<section class="el-section alt" id="stories">
+ <div class="section-wrap">
+  <p class="el-eyebrow">06 / THREE CORE RESEARCH STORIES</p>
+  <h2>Three questions. <em>Three ways to read the result.</em></h2>
+  <div class="el-copy"><p>The notebook selects three connected descriptive stories: geographic seat distribution, constituency winner transitions and state-wide party vote share. These are exploratory notebook findings. SQL script contains corresponding research-query sections, but the repository does not include separate exported SQL result tables for independent reconciliation.</p></div>
+
+  <article class="el-story">
+   <div class="el-story-head"><span>STORY 01 / GEOGRAPHIC STORY</span><strong>2021 vs 2026</strong></div>
+   <h3>How did seat distribution change across the six editorial regions?</h3>
+   <p>The notebook identifies one winning candidate per constituency in each election dataset, groups winners by the project-defined region and compares regional seat counts. The result is a regional distribution comparison, not an official ECI regional classification.</p>
+   <div class="el-table-wrap"><table class="el-table">
+    <thead><tr><th>EDITORIAL REGION</th><th>2021 SEATS</th><th>2026 SEATS</th><th>CHANGE</th></tr></thead>
+    <tbody>
+     <tr><td>Central</td><td>41</td><td>41</td><td>0</td></tr>
+     <tr><td>Chennai Metro</td><td>32</td><td>32</td><td>0</td></tr>
+     <tr><td>Delta</td><td>33</td><td>33</td><td>0</td></tr>
+     <tr><td>Kongu</td><td>33</td><td>33</td><td>0</td></tr>
+     <tr><td>North</td><td>36</td><td>37</td><td>+1</td></tr>
+     <tr><td>South</td><td>58</td><td>57</td><td>−1</td></tr>
+    </tbody>
+   </table></div>
+   <div class="el-chart">
+    <div class="el-bar-row"><span>Central</span><div class="el-track"><div class="el-fill" style="width:70.7%"></div></div><span class="el-val">41 → 41</span></div>
+    <div class="el-bar-row"><span>Chennai Metro</span><div class="el-track"><div class="el-fill" style="width:55.2%"></div></div><span class="el-val">32 → 32</span></div>
+    <div class="el-bar-row"><span>Delta</span><div class="el-track"><div class="el-fill" style="width:56.9%"></div></div><span class="el-val">33 → 33</span></div>
+    <div class="el-bar-row"><span>Kongu</span><div class="el-track"><div class="el-fill" style="width:56.9%"></div></div><span class="el-val">33 → 33</span></div>
+    <div class="el-bar-row"><span>North</span><div class="el-track"><div class="el-fill alt" style="width:63.8%"></div></div><span class="el-val">36 → 37</span></div>
+    <div class="el-bar-row"><span>South</span><div class="el-track"><div class="el-fill light" style="width:100%"></div></div><span class="el-val">58 → 57</span></div>
+   </div>
+   <div class="el-insight"><b>Observation:</b> Four regions have unchanged counts. North increases by one and South decreases by one. The notebook's regional totals sum to 233 in each year, reflecting the 233 name-based constituency coverage in the underlying analysis.</div>
+   <div class="el-insight"><b>Editorial value:</b> The regional view helps organise coverage around broad geographic patterns. It does not explain why voters chose a candidate or party.</div>
+  </article>
+
+  <article class="el-story">
+   <div class="el-story-head"><span>STORY 02 / FLIP STORY</span><strong>Winner-party comparison</strong></div>
+   <h3>How many constituency labels changed their winning party?</h3>
+   <p>The notebook creates winner tables for 2021 and 2026, selects constituency and party, merges the tables using constituency name, and compares the two party labels.</p>
+   <div class="el-split">
+    <div><span>PARTY LABEL CHANGED</span><strong>162</strong><small>Notebook output · True</small></div>
+    <div><span>PARTY LABEL UNCHANGED</span><strong>71</strong><small>Notebook output · False</small></div>
+   </div>
+   <div class="el-chart">
+    <div class="el-bar-row"><span>Changed</span><div class="el-track"><div class="el-fill" style="width:100%"></div></div><span class="el-val">162</span></div>
+    <div class="el-bar-row"><span>Unchanged</span><div class="el-track"><div class="el-fill alt" style="width:43.8%"></div></div><span class="el-val">71</span></div>
+   </div>
+   <div class="el-insight"><b>Interpretation:</b> 162 of the 233 name-matched records in this notebook comparison show a different winning-party label; 71 show the same label. This is a descriptive transition count only.</div>
+   <div class="el-note"><strong>COMPLETENESS WARNING</strong><p>162 + 71 = 233, not 234. The comparison joins on constituency name despite spelling differences documented in the notebook. A definitive full-Assembly flip count requires rebuilding the comparison on AC number and validating one winner per AC in both datasets. Do not describe this result as a fully reconciled 234-constituency count.</p></div>
+  </article>
+
+  <article class="el-story">
+   <div class="el-story-head"><span>STORY 03 / VOTE SHARE STORY</span><strong>2026 supplied dataset</strong></div>
+   <h3>How were candidate-level votes distributed across party labels?</h3>
+   <p>The notebook sums candidate vote counts by party across the 2026 feature-engineered dataset, then divides each party total by the sum of all candidate-row votes in that dataset. These are calculated shares of the supplied dataset—not a claim that the data is final audited ECI output.</p>
+   <div class="el-chart">
+    <div class="el-bar-row"><span>TVK</span><div class="el-track"><div class="el-fill" style="width:100%"></div></div><span class="el-val">34.92%</span></div>
+    <div class="el-bar-row"><span>DMK</span><div class="el-track"><div class="el-fill" style="width:69.3%"></div></div><span class="el-val">24.19%</span></div>
+    <div class="el-bar-row"><span>AIADMK</span><div class="el-track"><div class="el-fill" style="width:60.8%"></div></div><span class="el-val">21.21%</span></div>
+    <div class="el-bar-row"><span>NTK</span><div class="el-track"><div class="el-fill alt" style="width:11.5%"></div></div><span class="el-val">4.00%</span></div>
+    <div class="el-bar-row"><span>INC</span><div class="el-track"><div class="el-fill alt" style="width:9.65%"></div></div><span class="el-val">3.37%</span></div>
+    <div class="el-bar-row"><span>BJP</span><div class="el-track"><div class="el-fill alt" style="width:8.5%"></div></div><span class="el-val">2.97%</span></div>
+    <div class="el-bar-row"><span>PMK</span><div class="el-track"><div class="el-fill light" style="width:6.22%"></div></div><span class="el-val">2.17%</span></div>
+    <div class="el-bar-row"><span>DMDK</span><div class="el-track"><div class="el-fill light" style="width:3.44%"></div></div><span class="el-val">1.20%</span></div>
+    <div class="el-bar-row"><span>VCK</span><div class="el-track"><div class="el-fill light" style="width:3.12%"></div></div><span class="el-val">1.09%</span></div>
+    <div class="el-bar-row"><span>IND</span><div class="el-track"><div class="el-fill light" style="width:3.04%"></div></div><span class="el-val">1.06%</span></div>
+   </div>
+   <div class="el-table-wrap"><table class="el-table">
+    <thead><tr><th>PARTY LABEL</th><th>VOTES</th><th>VOTE SHARE</th></tr></thead>
+    <tbody>
+     <tr><td>TVK</td><td>17,226,209</td><td>34.92%</td></tr>
+     <tr><td>DMK</td><td>11,929,144</td><td>24.19%</td></tr>
+     <tr><td>AIADMK</td><td>10,462,146</td><td>21.21%</td></tr>
+     <tr><td>NTK</td><td>1,972,537</td><td>4.00%</td></tr>
+     <tr><td>INC</td><td>1,661,312</td><td>3.37%</td></tr>
+     <tr><td>BJP</td><td>1,467,024</td><td>2.97%</td></tr>
+     <tr><td>PMK</td><td>1,070,745</td><td>2.17%</td></tr>
+     <tr><td>DMDK</td><td>589,500</td><td>1.20%</td></tr>
+     <tr><td>VCK</td><td>540,056</td><td>1.09%</td></tr>
+     <tr><td>IND</td><td>524,744</td><td>1.06%</td></tr>
+    </tbody>
+   </table></div>
+   <div class="el-insight"><b>Observation:</b> The top three party labels in the saved notebook output account for the largest shares in this dataset calculation. The remaining listed labels have smaller individual shares.</div>
+   <div class="el-insight"><b>Method boundary:</b> The notebook groups candidate-row votes by party. The displayed percentages are calculated from that dataset's own vote total. They should be validated against the SQL output and final source provenance before being described as official certified vote-share results.</div>
+  </article>
+ </div>
+</section>
+
+<section class="section-wrap el-section" id="eda">
+ <p class="el-eyebrow">07 / SUPPORTING EXPLORATORY ANALYSIS</p>
+ <h2>Beyond the three stories: <em>candidate, seat and margin context.</em></h2>
+ <div class="el-copy"><p>The notebook also explores candidate participation, party vote totals, seat winners, result competitiveness, 2021 turnout, reserved categories and district/region distribution. These are supporting EDA views, not additional selected research stories.</p></div>
+ <div class="el-callout">
+  <article><span>2026 / WINNER DISTRIBUTION</span><h3>233 winner rows in notebook output</h3><p>TVK 107, DMK 59, AIADMK 47, INC 5, PMK 4, IUML 2, CPI 2, CPI(M) 2, VCK 2, AMMK 1, BJP 1 and DMDK 1.</p></article>
+  <article><span>2026 / RESULT CATEGORIES</span><h3>Margin-based classification</h3><p>Notebook counts: Competitive 66, Very Close 56, Comfortable 49, Close 46 and Landslide 16. The five categories sum to 233 winner rows.</p></article>
+  <article><span>2021 / TURNOUT</span><h3>Average turnout: 73.04%</h3><p>Computed from the 2021 feature-engineered dataset. 2026 turnout is entirely missing and is not compared.</p></article>
+  <article><span>2026 / RESERVED CATEGORY</span><h3>233 named constituencies</h3><p>Notebook output: GEN 187, SC 44 and ST 2. These counts sum to 233, not 234.</p></article>
+  <article><span>2026 / CLOSEST RECORDED MARGIN</span><h3>138 votes</h3><p>Veppanahalli — notebook's closest winner margin. The next listed margins are Kanniyakumari 214 and Polur 227.</p></article>
+  <article><span>2026 / CANDIDATE PARTICIPATION</span><h3>80 candidates in Karur</h3><p>Karur has the highest candidate count in the notebook's displayed top-15 constituency output; Perambur is next with 48.</p></article>
+ </div>
+</section>
+
+<section class="el-section alt" id="sql">
+ <div class="section-wrap">
+  <p class="el-eyebrow">08 / MYSQL DATABASE & ANALYTICS ENGINEERING</p>
+  <h2>From prepared datasets to <em>reusable SQL views.</em></h2>
+  <div class="el-copy"><p>The SQL file creates the <b>election_intelligence_analytics</b> database and documents a nine-part workflow (Parts 9–17). It covers data import, validation, analytics, advanced SQL, research-question queries, dashboard views, index creation and final database checks.</p></div>
+  <div class="el-table-wrap"><table class="el-table">
+   <thead><tr><th>SQL PART</th><th>IMPLEMENTATION AREA</th><th>WHAT IT COVERS</th></tr></thead>
+   <tbody>
+    <tr><td>09</td><td>Database setup</td><td>Create and select the project database.</td></tr>
+    <tr><td>10</td><td>Data import & initial validation</td><td>Import prepared CSV tables and inspect initial counts.</td></tr>
+    <tr><td>11</td><td>SQL data validation</td><td>Row counts, nulls, duplicates, ranges and constituency/reference checks.</td></tr>
+    <tr><td>12</td><td>SQL analytics layer</td><td>Winner, runner-up, party, region, reserved, constituency, vote-share and margin views.</td></tr>
+    <tr><td>13</td><td>Advanced SQL analytics</td><td>Window functions, CTEs, CASE, aggregates and subqueries.</td></tr>
+    <tr><td>14</td><td>Research-question analytics</td><td>Geographic, flip and vote-share query sections.</td></tr>
+    <tr><td>15</td><td>Dashboard views</td><td>Eight reusable Power BI-oriented reporting views.</td></tr>
+    <tr><td>16</td><td>Performance optimization</td><td>Indexes, ANALYZE TABLE, OPTIMIZE TABLE and EXPLAIN plans.</td></tr>
+    <tr><td>17</td><td>Final validation</td><td>Database, table, view, row-count, integrity and index checks.</td></tr>
+   </tbody>
+  </table></div>
+  <div class="el-two">
+   <article class="el-panel"><h3>Analytical views</h3><ul><li>vw_winner_2021 / vw_winner_2026</li><li>vw_runnerup_2021 / vw_runnerup_2026</li><li>vw_party_summary</li><li>vw_region_summary</li><li>vw_reserved_summary</li><li>vw_constituency_summary</li><li>vw_vote_share_summary</li><li>vw_margin_summary</li></ul></article>
+   <article class="el-panel"><h3>Eight dashboard views</h3><ul><li>vw_dashboard_kpi</li><li>vw_dashboard</li><li>vw_dashboard_party_summary</li><li>vw_dashboard_region_summary</li><li>vw_dashboard_reserved_summary</li><li>vw_dashboard_vote_share</li><li>vw_dashboard_margin</li><li>vw_dashboard_constituency</li></ul></article>
+  </div>
+  <div class="el-note"><strong>ADVANCED SQL TECHNIQUES DOCUMENTED</strong><p>ROW_NUMBER(), RANK(), DENSE_RANK(), LAG(), LEAD(), NTILE(), PERCENT_RANK(), CUME_DIST(), CTEs, CASE expressions, aggregate functions, subqueries, indexing and EXPLAIN. The SQL file documents execution-plan inspection and index creation; it does not provide benchmark timings that would support a quantified performance-improvement claim.</p></div>
+ </div>
+</section>
+
+<section class="section-wrap el-section" id="bi">
+ <p class="el-eyebrow">09 / POWER BI & REPORTING READINESS</p>
+ <h2>A reporting layer prepared for <em>downstream BI development.</em></h2>
+ <div class="el-copy"><p>The SQL script creates eight dashboard-oriented views that centralise commonly used metrics and expose reusable data for Power BI. The documented dashboard scope includes an executive summary, party performance, regional performance, reserved-category comparison, vote share, winning margins and constituency-level analysis.</p></div>
+ <div class="el-two">
+  <article class="el-panel"><h3>What is implemented in the repository</h3><ul><li>Python notebook with analysis and exported dataset logic.</li><li>MySQL database and SQL script covering Parts 9–17.</li><li>Analytical views and eight dashboard-oriented views.</li><li>SQL index and EXPLAIN-based query review steps.</li><li>Final executive report PDF.</li></ul></article>
+  <article class="el-panel"><h3>What is not independently verified</h3><ul><li>No .pbix file is present in the GitHub repository.</li><li>No published Power BI report URL is supplied.</li><li>No dashboard screenshots are committed in the repository.</li><li>Therefore, this page describes a Power BI-ready SQL layer, not a published interactive dashboard.</li></ul></article>
+ </div>
+</section>
+
+<section class="el-section alt" id="value">
+ <div class="section-wrap">
+  <p class="el-eyebrow">10 / EDITORIAL VALUE & PROJECT OUTCOME</p>
+  <h2>Make the evidence readable, <em>not partisan.</em></h2>
+  <div class="el-callout">
+   <article><span>01 / COMPARISON</span><h3>Cross-year context</h3><p>Candidate-level records are structured for comparative review across the two supplied election datasets.</p></article>
+   <article><span>02 / GEOGRAPHY</span><h3>Regional organisation</h3><p>Project-defined regional groupings help organise seat distribution for a television story.</p></article>
+   <article><span>03 / TRANSITIONS</span><h3>Winner changes</h3><p>Constituency-level winner labels can be compared to identify records requiring deeper editorial attention.</p></article>
+   <article><span>04 / VOTE SHARE</span><h3>Party distribution</h3><p>Party-level vote totals and calculated shares offer a concise overview of the supplied result file.</p></article>
+   <article><span>05 / DATA ENGINEERING</span><h3>Reusable BI layer</h3><p>SQL views centralise calculations and provide structured outputs for downstream reporting.</p></article>
+   <article><span>06 / TRANSPARENCY</span><h3>Visible limitations</h3><p>Missing turnout and constituency-name inconsistencies are surfaced rather than hidden behind polished charts.</p></article>
+  </div>
+  <div class="el-note"><strong>PROJECT OUTCOME</strong><p>The repository demonstrates a substantial end-to-end workflow: raw dataset inspection, data-quality assessment, cleaning, feature engineering, EDA, three research stories, SQL database engineering, advanced analytical queries, reusable dashboard views and final executive reporting. The central output is a structured decision-support and storytelling foundation—not a voter-behaviour model or political prediction system.</p></div>
+ </div>
+</section>
+
+<section class="section-wrap el-section" id="limitations">
+ <p class="el-eyebrow">11 / LIMITATIONS & METHODOLOGY NOTES</p>
+ <h2>What the analysis can—and <em>cannot—support.</em></h2>
+ <div class="el-two">
+  <article class="el-panel"><h3>Data and coverage limitations</h3><ul><li>All 4,257 2026 turnout values are missing; no 2026 turnout comparison is supported.</li><li>2026 data provenance in the project notes states it was prepared before final ECI Form-20 audited data was available.</li><li>There are 234 AC numbers but only 233 unique constituency names in each dataset.</li><li>The notebook's flip comparison joins on constituency name and totals 233 matched labels (162 changed + 71 unchanged).</li><li>The six regions are editorial groupings created for this project, not official ECI regions.</li></ul></article>
+  <article class="el-panel"><h3>Interpretation and implementation limits</h3><ul><li>Seat flips describe changes in winner-party labels; they do not explain voter motivations or transfers.</li><li>Party vote shares are calculations on the supplied candidate-level dataset and require final source validation.</li><li>Descriptive analysis does not establish causation or predict future election outcomes.</li><li>Power BI-ready SQL views are implemented, but no .pbix or published dashboard is present in the repository.</li><li>Performance optimisation steps are documented, but measured speed improvements are not reported.</li></ul></article>
+ </div>
+ <div class="el-note"><strong>EDITORIAL STANDARD</strong><p>Keep the page neutral. Do not use political persuasion language, claim causal explanations, or present exploratory calculations as final audited official results. If the source dataset is revised or audited later, rerun the notebook and SQL validations before updating the published metrics.</p></div>
+</section>
+
+<section class="el-section alt" id="resources">
+ <div class="section-wrap">
+  <p class="el-eyebrow">12 / PROJECT DELIVERABLES & RESOURCES</p>
+  <h2>Explore the project <em>source files.</em></h2>
+  <div class="el-copy"><p>The current GitHub repository contains the notebook, SQL script, three source datasets, requirements file, README and one final executive report PDF. Other separately prepared reports mentioned in the project documentation are not present in this repository, so they are not linked here as downloadable files.</p></div>
+  <div class="el-resource-grid">
+   <article class="el-resource"><strong>GitHub Repository</strong><p>Complete project repository and source structure.</p><a href="https://github.com/codernav01/Election-Intelligence-Analytics" target="_blank" rel="noopener noreferrer">Open repository ↗</a></article>
+   <article class="el-resource"><strong>Python Jupyter Notebook</strong><p>264-cell analytical workflow covering business understanding through analysis-ready exports.</p><a href="https://github.com/codernav01/Election-Intelligence-Analytics/blob/main/election_intelligence_analysis.ipynb" target="_blank" rel="noopener noreferrer">View notebook ↗</a></article>
+   <article class="el-resource"><strong>MySQL SQL Script</strong><p>Database setup, validation, analytical views, research queries and dashboard layer.</p><a href="https://github.com/codernav01/Election-Intelligence-Analytics/blob/main/sql/election_intelligence_analytics.sql" target="_blank" rel="noopener noreferrer">View SQL script ↗</a></article>
+   <article class="el-resource"><strong>Final Executive Report</strong><p>Executive report committed under the repository's reports folder.</p><a href="https://github.com/codernav01/Election-Intelligence-Analytics/blob/main/reports/election_intelligence_executive_report.pdf" target="_blank" rel="noopener noreferrer">Open PDF report ↗</a></article>
+   <article class="el-resource"><strong>Project README</strong><p>Repository summary, dataset inventory, analytical scope and workflow notes.</p><a href="https://github.com/codernav01/Election-Intelligence-Analytics/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read README ↗</a></article>
+   <article class="el-resource"><strong>Python Requirements</strong><p>Dependency list for the notebook environment.</p><a href="https://github.com/codernav01/Election-Intelligence-Analytics/blob/main/requirements.txt" target="_blank" rel="noopener noreferrer">View requirements ↗</a></article>
+  </div>
+  <h3 style="font:650 16px var(--display);margin:24px 0 10px;color:var(--el-ivory)">Source datasets</h3>
+  <div class="el-tags">
+   <a href="https://github.com/codernav01/Election-Intelligence-Analytics/blob/main/e1.csv" target="_blank" rel="noopener noreferrer">2021 election CSV ↗</a>
+   <a href="https://github.com/codernav01/Election-Intelligence-Analytics/blob/main/e2.xlsx" target="_blank" rel="noopener noreferrer">2026 election XLSX ↗</a>
+   <a href="https://github.com/codernav01/Election-Intelligence-Analytics/blob/main/e3.xlsx" target="_blank" rel="noopener noreferrer">Constituency master XLSX ↗</a>
+  </div>
+  <div class="el-footer"><a href="index.html#election-project">← Back to Election Intelligence project card</a><a href="index.html#work">Back to selected projects ↗</a></div>
+  <p class="el-small" style="margin-top:25px">ELECTION INTELLIGENCE ANALYTICS · TAMIL NADU · 2021 / 2026 · PYTHON / MYSQL / POWER BI-READY SQL VIEWS</p>
+ </div>
+</section>
+</main>
+</body>
+</html>
