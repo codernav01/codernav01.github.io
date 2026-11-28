@@ -37,34 +37,31 @@
 .el-orbit{position:absolute;width:270px;height:270px;border:1px solid #d8b97932;border-radius:50%;transform:rotateX(66deg) rotateZ(-20deg);box-shadow:0 0 28px #d8b9790a}
 .el-orbit:before{content:"";position:absolute;inset:24px;border:1px dashed #d8b97925;border-radius:50%}
 .el-particle-system{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;z-index:3}
-.el-bubble-orbit{position:absolute;width:1px;height:1px;transform-style:preserve-3d;animation:el-orbit-spin 24s linear infinite}
-.el-bubble-orbit.inner{animation-duration:18s;animation-direction:reverse}
+.el-bubble-orbit{position:absolute;width:1px;height:1px;transform-style:preserve-3d;animation:el-orbit-spin 34s linear infinite}
+.el-bubble-orbit.inner{animation-duration:27s;animation-direction:reverse}
 .el-bubble-orbit.outer{animation-duration:31s}
 .el-bubble{--bubble-size:13px;position:absolute;left:0;top:0;width:var(--bubble-size);height:var(--bubble-size);margin:calc(var(--bubble-size) / -2);border-radius:50%;transform:rotate(var(--angle)) translateX(var(--radius)) translateZ(var(--depth));background:radial-gradient(circle at 28% 24%,#fff9e7 0%,#f0d59c 15%,#c89a56 43%,#8d5c49 76%,#50333e 100%);box-shadow:inset -3px -4px 7px #1b101c99,inset 2px 2px 4px #fff8d866,0 5px 12px #0d091366,0 0 15px #d8b97935;opacity:.94;will-change:transform}
 .el-bubble:nth-child(3n){background:radial-gradient(circle at 28% 24%,#f8e8eb,#d69ca8 24%,#9b596b 65%,#4b2939 100%);box-shadow:inset -3px -4px 7px #1b101c99,inset 2px 2px 4px #fff8d866,0 5px 12px #0d091366,0 0 15px #c77d9135}
 .el-bubble:nth-child(4n){background:radial-gradient(circle at 28% 24%,#fffdf2,#e9e0cb 23%,#b7a38d 67%,#594454 100%)}
 .el-bubble:nth-child(5n){--bubble-size:10px}
 .el-bubble:nth-child(7n){--bubble-size:16px}
-.el-bubble-orbit.outer .el-bubble{--radius:132px}
-.el-bubble-orbit.inner .el-bubble{--radius:82px}
-.el-bubble-orbit.middle .el-bubble{--radius:108px}
-.el-bubble-orbit.middle{animation-duration:26s;animation-direction:reverse}
+.el-bubble-orbit.outer .el-bubble{--radius:112px}
+.el-bubble-orbit.inner .el-bubble{--radius:70px}
 .el-bubble-orbit.outer .el-bubble:nth-child(odd){--depth:18px}
 .el-bubble-orbit.inner .el-bubble:nth-child(even){--depth:-16px}
 .el-bubble-core{position:absolute;width:42px;height:42px;border-radius:50%;z-index:2;background:radial-gradient(circle at 30% 25%,#fff1c9 0%,#d9ad70 17%,#875267 55%,#30202d 100%);box-shadow:inset -7px -9px 13px #170e1dcc,inset 3px 3px 8px #fff4cf77,0 0 30px #d8b97955,0 0 70px #d8b97922;animation:el-core-pulse 5s ease-in-out infinite}
-.el-orbit-label{position:absolute;width:0;height:0;z-index:6;animation:el-label-orbit 28s linear infinite;pointer-events:none}
-.el-orbit-label span{position:absolute;left:var(--label-radius);top:-10px;transform:translateX(-50%);padding:6px 9px;border:1px solid #d8b97955;border-radius:999px;background:linear-gradient(145deg,#3a2935dd,#191820e8);box-shadow:0 5px 14px #100a1280,inset 0 1px #fff2;backdrop-filter:blur(5px);color:#f0d8b2;font:8px var(--mono);letter-spacing:.7px;white-space:nowrap;animation:el-label-counter 28s linear infinite}
-.el-orbit-label.l1{--label-angle:0deg;--label-radius:145px;animation-delay:0s}
-.el-orbit-label.l2{--label-radius:145px;animation-delay:-7s}
-.el-orbit-label.l3{--label-radius:145px;animation-delay:-14s}
-.el-orbit-label.l4{--label-radius:145px;animation-delay:-21s}
-@keyframes el-label-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes el-label-counter{from{transform:translateX(-50%) rotate(0deg)}to{transform:translateX(-50%) rotate(-360deg)}}
-@media(max-width:650px){.el-orbit-label.l1,.el-orbit-label.l2,.el-orbit-label.l3,.el-orbit-label.l4{--label-radius:112px}.el-orbit-label span{font-size:7px;padding:5px 7px}}
-@media(prefers-reduced-motion:reduce){.el-orbit-label,.el-orbit-label span{animation:none}}
+.el-orbit-label{position:absolute;z-index:7;pointer-events:none;animation:el-label-float 5.5s ease-in-out infinite}
+.el-orbit-label span{display:block;padding:7px 11px;border:1px solid #d8b97988;border-radius:999px;background:linear-gradient(145deg,#211a24f5,#17171df5);box-shadow:0 5px 16px #08060bbd,inset 0 1px #fff2;color:#f6e5c9;font:600 9px var(--mono);letter-spacing:.65px;white-space:nowrap;text-shadow:0 1px 2px #000}
+.el-orbit-label.l1{top:24%;left:12%;animation-delay:-.4s}
+.el-orbit-label.l2{top:24%;right:12%;animation-delay:-1.8s}
+.el-orbit-label.l3{bottom:20%;left:15%;animation-delay:-3.1s}
+.el-orbit-label.l4{bottom:20%;right:12%;animation-delay:-4.2s}
+@keyframes el-label-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:650px){.el-orbit-label span{font-size:7px;padding:6px 8px;letter-spacing:.2px}.el-orbit-label.l1{left:4%;top:25%}.el-orbit-label.l2{right:4%;top:25%}.el-orbit-label.l3{left:4%;bottom:17%}.el-orbit-label.l4{right:4%;bottom:17%}}
+@media(prefers-reduced-motion:reduce){.el-orbit-label{animation:none}}
 @keyframes el-orbit-spin{from{transform:rotate(0deg) rotateX(12deg)}to{transform:rotate(360deg) rotateX(12deg)}}
 @keyframes el-core-pulse{0%,100%{transform:scale(.92);filter:brightness(.92)}50%{transform:scale(1.08);filter:brightness(1.18)}}
-@media(max-width:650px){.el-art{min-height:280px}.el-bubble-orbit.outer .el-bubble{--radius:104px}.el-bubble-orbit.inner .el-bubble{--radius:64px}.el-bubble-orbit.middle .el-bubble{--radius:85px}.el-orbit{width:225px;height:225px}}
+@media(max-width:650px){.el-art{min-height:280px}.el-bubble-orbit.outer .el-bubble{--radius:88px}.el-bubble-orbit.inner .el-bubble{--radius:56px}.el-bubble-orbit.middle .el-bubble{--radius:85px}.el-orbit{width:225px;height:225px}}
 @media(prefers-reduced-motion:reduce){.el-bubble-orbit,.el-bubble-core{animation:none}}
 .el-jump{position:sticky;top:76px;z-index:9;background:#111317ee;backdrop-filter:blur(12px);border-bottom:1px solid #3d3438}
 .el-jump-inner{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
@@ -159,7 +156,7 @@
   <div class="el-art" role="img" aria-label="Three-dimensional animated orbit of small glass-like election data spheres in burgundy, ivory and gold">
    <div class="el-gridlines"></div><div class="el-orbit"></div>
    <span class="el-number n1">TN / 2021—2026</span>
-   <div class="el-particle-system" aria-hidden="true"><div class="el-bubble-orbit outer" aria-hidden="true"><span class="el-bubble" style="--angle:0deg;--depth:-18px"></span><span class="el-bubble" style="--angle:45deg;--depth:-6px"></span><span class="el-bubble" style="--angle:90deg;--depth:6px"></span><span class="el-bubble" style="--angle:135deg;--depth:18px"></span><span class="el-bubble" style="--angle:180deg;--depth:-18px"></span><span class="el-bubble" style="--angle:225deg;--depth:-6px"></span><span class="el-bubble" style="--angle:270deg;--depth:6px"></span><span class="el-bubble" style="--angle:315deg;--depth:18px"></span><span class="el-bubble" style="--angle:22deg;--depth:-18px"></span><span class="el-bubble" style="--angle:67deg;--depth:-6px"></span><span class="el-bubble" style="--angle:112deg;--depth:6px"></span><span class="el-bubble" style="--angle:157deg;--depth:18px"></span><span class="el-bubble" style="--angle:202deg;--depth:-18px"></span><span class="el-bubble" style="--angle:247deg;--depth:-6px"></span><span class="el-bubble" style="--angle:292deg;--depth:6px"></span><span class="el-bubble" style="--angle:337deg;--depth:18px"></span></div><div class="el-bubble-orbit middle" aria-hidden="true"><span class="el-bubble" style="--angle:0deg;--depth:-18px"></span><span class="el-bubble" style="--angle:45deg;--depth:-6px"></span><span class="el-bubble" style="--angle:90deg;--depth:6px"></span><span class="el-bubble" style="--angle:135deg;--depth:18px"></span><span class="el-bubble" style="--angle:180deg;--depth:-18px"></span><span class="el-bubble" style="--angle:225deg;--depth:-6px"></span><span class="el-bubble" style="--angle:270deg;--depth:6px"></span><span class="el-bubble" style="--angle:315deg;--depth:18px"></span><span class="el-bubble" style="--angle:22deg;--depth:-18px"></span><span class="el-bubble" style="--angle:67deg;--depth:-6px"></span><span class="el-bubble" style="--angle:112deg;--depth:6px"></span><span class="el-bubble" style="--angle:157deg;--depth:18px"></span><span class="el-bubble" style="--angle:202deg;--depth:-18px"></span><span class="el-bubble" style="--angle:247deg;--depth:-6px"></span><span class="el-bubble" style="--angle:292deg;--depth:6px"></span><span class="el-bubble" style="--angle:337deg;--depth:18px"></span></div><div class="el-bubble-orbit inner" aria-hidden="true"><span class="el-bubble" style="--angle:0deg;--depth:-18px"></span><span class="el-bubble" style="--angle:45deg;--depth:-6px"></span><span class="el-bubble" style="--angle:90deg;--depth:6px"></span><span class="el-bubble" style="--angle:135deg;--depth:18px"></span><span class="el-bubble" style="--angle:180deg;--depth:-18px"></span><span class="el-bubble" style="--angle:225deg;--depth:-6px"></span><span class="el-bubble" style="--angle:270deg;--depth:6px"></span><span class="el-bubble" style="--angle:315deg;--depth:18px"></span><span class="el-bubble" style="--angle:22deg;--depth:-18px"></span><span class="el-bubble" style="--angle:67deg;--depth:-6px"></span><span class="el-bubble" style="--angle:112deg;--depth:6px"></span><span class="el-bubble" style="--angle:157deg;--depth:18px"></span><span class="el-bubble" style="--angle:202deg;--depth:-18px"></span><span class="el-bubble" style="--angle:247deg;--depth:-6px"></span><span class="el-bubble" style="--angle:292deg;--depth:6px"></span><span class="el-bubble" style="--angle:337deg;--depth:18px"></span></div><div class="el-bubble-core"></div>
+   <div class="el-particle-system" aria-hidden="true"><div class="el-bubble-orbit outer" aria-hidden="true"><span class="el-bubble" style="--angle:0deg;--depth:-19.5px;--radius:112px"></span><span class="el-bubble" style="--angle:45deg;--depth:-6.5px;--radius:112px"></span><span class="el-bubble" style="--angle:90deg;--depth:6.5px;--radius:112px"></span><span class="el-bubble" style="--angle:135deg;--depth:19.5px;--radius:112px"></span><span class="el-bubble" style="--angle:180deg;--depth:-19.5px;--radius:112px"></span><span class="el-bubble" style="--angle:225deg;--depth:-6.5px;--radius:112px"></span><span class="el-bubble" style="--angle:270deg;--depth:6.5px;--radius:112px"></span><span class="el-bubble" style="--angle:315deg;--depth:19.5px;--radius:112px"></span></div><div class="el-bubble-orbit inner" aria-hidden="true"><span class="el-bubble" style="--angle:0deg;--depth:-19.5px;--radius:70px"></span><span class="el-bubble" style="--angle:45deg;--depth:-6.5px;--radius:70px"></span><span class="el-bubble" style="--angle:90deg;--depth:6.5px;--radius:70px"></span><span class="el-bubble" style="--angle:135deg;--depth:19.5px;--radius:70px"></span><span class="el-bubble" style="--angle:180deg;--depth:-19.5px;--radius:70px"></span><span class="el-bubble" style="--angle:225deg;--depth:-6.5px;--radius:70px"></span><span class="el-bubble" style="--angle:270deg;--depth:6.5px;--radius:70px"></span><span class="el-bubble" style="--angle:315deg;--depth:19.5px;--radius:70px"></span></div><div class="el-bubble-core"></div>
     <div class="el-orbit-label l1"><span>GEOGRAPHIC STORY</span></div>
     <div class="el-orbit-label l2"><span>FLIP STORY</span></div>
     <div class="el-orbit-label l3"><span>VOTE SHARE</span></div>
