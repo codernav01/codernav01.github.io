@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Navjot Singh">
+<meta name="description" content="QuickBite Express Crisis Recovery Analytics: an end-to-end Python and MySQL business intelligence case study comparing food-delivery demand, customer activity, delivery performance and customer experience before and during the 2025 disruption.">
+<meta name="theme-color" content="#101214">
+<link rel="canonical" href="https://codernav01.github.io/quickbite-express-crisis-recovery-analytics.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QuickBite Express — Crisis Recovery & Business Intelligence | Navjot Singh">
+<meta property="og:description" content="Eight connected datasets. Python analytics. MySQL validation and BI views. Evidence-led recovery priorities.">
+<meta property="og:url" content="https://codernav01.github.io/quickbite-express-crisis-recovery-analytics.html">
+<title>QuickBite Express — Crisis Recovery & Business Intelligence | Navjot Singh</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--qb-red:#ed786f;--qb-red-deep:#a94346;--qb-orange:#e5ad83;--qb-cream:#f1e8dc;--qb-navy:#24394d;--qb-blue:#9fc2d9}
+.qb-hero{padding:76px 0 62px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 82% 18%,#803b3929,transparent 40%),radial-gradient(ellipse at 62% 92%,#263d542b,transparent 45%)}
+.qb-hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:center}
+.qb-eyebrow{font:10px var(--mono);letter-spacing:1.3px;color:var(--qb-orange)}
+.qb-status{display:inline-flex;align-items:center;gap:9px;margin:15px 0 0;padding:8px 11px;border:1px solid #7a4c49;background:#281d20;color:#f3c6b5;font:9px var(--mono);letter-spacing:.8px}
+.qb-status i{width:7px;height:7px;border-radius:50%;background:#e5ad83;box-shadow:0 0 0 4px #e5ad8320}
+.qb-hero h1{font:700 clamp(40px,5vw,68px)/1.04 var(--display);letter-spacing:-2.8px;margin:18px 0;max-width:760px}
+.qb-hero h1 em{font-style:normal;color:var(--qb-red)}
+.qb-lead{max-width:720px;color:#c0c2c4;font-size:15px;line-height:1.9;margin:0}
+.qb-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}
+.qb-meta span{font:9px var(--mono);letter-spacing:.5px;border:1px solid #4b4242;color:#e0d5ce;padding:7px 9px}
+.qb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+.qb-art{min-height:350px;border:1px solid #65484a;border-radius:13px;overflow:hidden;position:relative;background:linear-gradient(155deg,#26394b 0%,#1d2937 54%,#2b2026 100%);display:grid;place-items:center}
+.qb-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%);background-size:38px 38px;opacity:.5}
+.qb-art:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #e6a68b24;border-radius:50%;box-shadow:0 0 0 28px #e6a68b0a,0 0 0 58px #e6a68b08}
+.qb-panel{position:relative;z-index:2;width:78%;padding:19px;border:1px solid #7590a366;border-radius:10px;background:linear-gradient(145deg,#1b2938ed,#111a25ed);box-shadow:0 24px 60px #0007}
+.qb-panel-top{display:flex;justify-content:space-between;gap:12px;color:#b8c6d1;font:9px var(--mono);letter-spacing:1px}
+.qb-panel h3{font:650 20px var(--display);margin:14px 0 5px}
+.qb-panel p{font-size:10px;color:#aeb9c4;margin:0 0 16px}
+.qb-bars{display:grid;gap:10px}
+.qb-bar-row{display:grid;grid-template-columns:85px 1fr 42px;align-items:center;gap:9px;font:8px var(--mono);color:#cbd2d9}
+.qb-bar-track{height:8px;border-radius:99px;background:#ffffff13;overflow:hidden}
+.qb-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#a94346,#ed786f)}
+.qb-bar-fill.blue{background:linear-gradient(90deg,#547f9c,#a5c9dd)}
+.qb-panel-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff18;margin-top:17px;padding-top:12px;color:#e8b39c;font:8px var(--mono);letter-spacing:.5px}
+.qb-art-label{position:absolute;bottom:13px;left:16px;right:16px;display:flex;justify-content:space-between;color:#d4b8a9;font:8px var(--mono);letter-spacing:.8px;z-index:3}
+.qb-nav{position:sticky;top:76px;z-index:9;background:#111418ed;backdrop-filter:blur(12px);border-bottom:1px solid #3a3435}
+.qb-nav-inner{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.qb-nav a{flex:0 0 auto;padding:7px 10px;border:1px solid #443b3c;border-radius:4px;color:#d2c6c2;font:9px var(--mono)}
+.qb-nav a:hover{color:var(--qb-red);border-color:#9b5b57}
+.qb-section{padding:66px 0;border-bottom:1px solid var(--line)}
+.qb-section.alt{background:#15191e}
+.qb-section h2{font:650 clamp(28px,3.3vw,42px)/1.12 var(--display);letter-spacing:-1.2px;margin:0 0 14px}
+.qb-section h2 em{font-style:normal;color:var(--qb-red)}
+.qb-kicker{font:9px var(--mono);letter-spacing:1.2px;color:var(--qb-orange);margin-bottom:13px}
+.qb-copy{max-width:940px;color:#bac0c5;font-size:13px;line-height:1.9}
+.qb-copy p{margin:0 0 13px}
+.qb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:24px 0}
+.qb-card{padding:19px;background:#1a2027;border:1px solid #39434c;border-radius:8px}
+.qb-card span{display:block;color:var(--qb-orange);font:9px var(--mono);letter-spacing:.8px}
+.qb-card strong{display:block;font:700 clamp(24px,3vw,34px) var(--display);letter-spacing:-1px;margin:8px 0 4px;color:#f4eee8}
+.qb-card small{display:block;color:#aeb5bc;font-size:10px;line-height:1.6}
+.qb-note{margin:20px 0;padding:17px 19px;border-left:3px solid var(--qb-orange);background:#211e20}
+.qb-note strong{font:9px var(--mono);letter-spacing:1px;color:var(--qb-orange)}
+.qb-note p{margin:7px 0 0;color:#c1b9b6;font-size:12px;line-height:1.8}
+.qb-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.qb-time{padding:18px;border:1px solid #41444a;background:#1a2027;border-radius:7px;position:relative}
+.qb-time:before{content:"";position:absolute;left:18px;top:0;width:35px;height:3px;background:var(--qb-red)}
+.qb-time span{font:9px var(--mono);color:var(--qb-orange);letter-spacing:.8px}
+.qb-time h3{font:650 17px var(--display);margin:9px 0 5px}
+.qb-time p{font-size:11px;line-height:1.7;color:#aeb5bc;margin:0}
+.qb-table-wrap{overflow-x:auto;margin:20px 0}
+.qb-table{width:100%;border-collapse:collapse;min-width:620px;font-size:11px}
+.qb-table th{text-align:left;font:9px var(--mono);letter-spacing:.7px;color:var(--qb-orange);background:#211e20}
+.qb-table th,.qb-table td{padding:12px 13px;border-bottom:1px solid #383c41}
+.qb-table td{color:#c6c9ca}
+.qb-table td:first-child{color:#f0e8e2;font-weight:600}
+.qb-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:24px 0}
+.qb-flow div{padding:14px 11px;background:#1c2229;border:1px solid #40464d;border-radius:6px;min-height:100px}
+.qb-flow b{display:block;color:var(--qb-red);font:10px var(--mono)}
+.qb-flow strong{display:block;font:600 12px var(--display);margin:8px 0 5px}
+.qb-flow small{display:block;color:#aeb6be;font-size:9px;line-height:1.6}
+.qb-bars-compare{display:grid;gap:16px;margin:22px 0}
+.qb-compare{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.qb-compare-label{font:10px var(--mono);color:#d7c8c0}
+.qb-compare-bars{display:grid;gap:6px}
+.qb-compare-line{display:grid;grid-template-columns:76px 1fr 70px;gap:8px;align-items:center;font:9px var(--mono);color:#aeb5bc}
+.qb-compare-track{height:10px;background:#ffffff12;border-radius:99px;overflow:hidden}
+.qb-compare-track i{display:block;height:100%;border-radius:99px;background:var(--qb-blue)}
+.qb-compare-line.crisis .qb-compare-track i{background:var(--qb-red)}
+.qb-sql-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.qb-sql-list div{padding:14px;background:#1a2027;border:1px solid #3a4148;border-radius:6px}
+.qb-sql-list code{color:#f0b5a3;font:10px var(--mono);overflow-wrap:anywhere}
+.qb-sql-list small{display:block;color:#aeb6be;font-size:10px;line-height:1.6;margin-top:6px}
+.qb-back{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:28px}
+.qb-back a{font-size:12px;color:#e9b39e}
+.qb-back a:hover{color:#fff}
+@media(max-width:850px){.qb-hero-grid{grid-template-columns:1fr}.qb-art{min-height:300px}.qb-flow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.qb-grid{grid-template-columns:repeat(2,1fr)}.qb-timeline{grid-template-columns:1fr}.qb-flow{grid-template-columns:repeat(2,1fr)}.qb-sql-list{grid-template-columns:repeat(2,1fr)}.qb-compare{grid-template-columns:1fr;gap:7px}.qb-panel{width:88%;padding:14px}.qb-panel h3{font-size:17px}.qb-art{min-height:280px}.qb-art-label{font-size:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <a class="brand" href="index.html" aria-label="Navjot Singh home">nav<span>.</span></a>
+  <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+  <a class="header-resume" href="Navjot-Singh-Resume.pdf" target="_blank" rel="noopener">Resume <span>↗</span></a>
+</header>
+<main id="main">
+<section class="section-wrap qb-hero">
+ <div class="qb-hero-grid">
+  <div>
+   <p class="qb-eyebrow">OPERATIONS ANALYTICS / BUSINESS INTELLIGENCE CASE STUDY</p>
+   <span class="qb-status"><i></i> COMPLETED ANALYTICAL PROJECT · DECISION-SUPPORT FOCUS</span>
+   <h1>QuickBite Express — <em>Crisis Recovery Analytics</em></h1>
+   <p class="qb-lead">From crisis diagnosis to evidence-led recovery priorities. An end-to-end case study examining how a major food-delivery disruption coincided with changes in demand, commercial activity, fulfilment reliability and customer experience—and how Python and MySQL can turn operational records into management-ready evidence.</p>
+   <div class="qb-meta"><span>JAN–SEP 2025</span><span>JUNE 2025 DISRUPTION</span><span>8 RELATIONAL DATASETS</span><span>PYTHON · MYSQL</span></div>
+   <div class="qb-actions"><a class="btn btn-primary" href="https://github.com/codernav01/QuickBite-Crisis-Recovery-Analytics" target="_blank" rel="noopener noreferrer">Explore source repository ↗</a><a class="btn" href="#findings">View key findings ↓</a></div>
+  </div>
+  <div class="qb-art" role="img" aria-label="Stylized dark analytics dashboard showing a comparison of pre-crisis and crisis business performance">
+   <div class="qb-panel">
+    <div class="qb-panel-top"><span>QUICKBITE / PERFORMANCE MONITOR</span><span>2025</span></div>
+    <h3>Business performance shifted</h3>
+    <p>Pre-crisis baseline vs. crisis period · Jan–May / Jun–Sep</p>
+    <div class="qb-bars">
+     <div class="qb-bar-row"><span>ORDER VOLUME</span><div class="qb-bar-track"><div class="qb-bar-fill" style="width:30.2%"></div></div><b>−69.8%</b></div>
+     <div class="qb-bar-row"><span>DELIVERY TIME</span><div class="qb-bar-track"><div class="qb-bar-fill blue" style="width:100%"></div></div><b>+52.1%</b></div>
+     <div class="qb-bar-row"><span>AVG. RATING</span><div class="qb-bar-track"><div class="qb-bar-fill" style="width:56.3%"></div></div><b>−43.8%</b></div>
+    </div>
+    <div class="qb-panel-foot"><span>DEMAND · DELIVERY · EXPERIENCE</span><span>DESCRIPTIVE ANALYSIS</span></div>
+   </div>
+   <div class="qb-art-label"><span>PYTHON ANALYTICS</span><span>MYSQL BI LAYER</span></div>
+  </div>
+ </div>
+</section>
+<div class="qb-nav"><div class="section-wrap qb-nav-inner">
+ <a href="#overview">OVERVIEW</a><a href="#context">BUSINESS CONTEXT</a><a href="#data">DATA MODEL</a><a href="#method">METHODOLOGY</a><a href="#findings">FINDINGS</a><a href="#sql">SQL / BI</a><a href="#limitations">LIMITATIONS</a><a href="#deliverables">DELIVERABLES</a>
+</div></div>
+<section class="qb-section" id="overview"><div class="section-wrap">
+ <p class="qb-kicker">01 / EXECUTIVE OVERVIEW</p><h2>A business crisis, examined across <em>connected dimensions.</em></h2>
+ <div class="qb-copy"><p>QuickBite Express is presented in the project brief as a Bengaluru-based food-delivery platform connecting customers with restaurants and cloud kitchens across multiple Indian cities. The case study examines the business period from January to September 2025, comparing January–May as the pre-crisis baseline with June–September as the crisis period following the June 2025 disruption.</p><p>The analytical work brings together customer, restaurant, menu, order, order-item, delivery and rating records. Python is used for data inspection, cleaning, feature engineering and exploratory analysis; MySQL provides relational validation, analytical transformations, reusable marts and BI-facing views. The intended outcome is decision support: quantify what changed, identify where deterioration is concentrated, and help management prioritize investigation and recovery.</p></div>
+ <div class="qb-grid">
+  <div class="qb-card"><span>ANALYSIS WINDOW</span><strong>9 months</strong><small>January–September 2025</small></div>
+  <div class="qb-card"><span>CONNECTED SOURCE TABLES</span><strong>08</strong><small>Four dimensions and four fact datasets</small></div>
+  <div class="qb-card"><span>COMPARISON DESIGN</span><strong>2 phases</strong><small>Pre-crisis baseline vs. crisis period</small></div>
+ </div>
+ <div class="qb-note"><strong>INTERPRETATION BOUNDARY</strong><p>The analysis is descriptive. It documents changes observed in the supplied case-study data; it does not independently establish that the June incident or any one operational factor caused every measured decline.</p></div>
+</div></section>
+<section class="qb-section alt" id="context"><div class="section-wrap">
+ <p class="qb-kicker">02 / BUSINESS CONTEXT & CRISIS TIMELINE</p><h2>Understanding the disruption <em>before measuring its impact.</em></h2>
+ <div class="qb-copy"><p>The project brief describes three overlapping pressures during June 2025: a food-safety incident involving partner restaurants, a week-long delivery outage during severe monsoon conditions, and intensified competitor promotions. The scenario frames a multi-dimensional business challenge involving customer trust, service continuity, restaurant relationships and competitive pressure.</p></div>
+ <div class="qb-timeline">
+  <div class="qb-time"><span>JANUARY–MAY 2025</span><h3>Pre-crisis baseline</h3><p>Reference period used to establish normal demand, customer activity, delivery and experience indicators.</p></div>
+  <div class="qb-time"><span>JUNE 2025</span><h3>Disruption trigger</h3><p>Food-safety concerns, a monsoon-related delivery outage and stronger competitor activity are described in the project brief.</p></div>
+  <div class="qb-time"><span>JUNE–SEPTEMBER 2025</span><h3>Crisis-period observation</h3><p>Post-trigger period used to compare observed business and operational metrics against the baseline.</p></div>
+ </div>
+ <div class="qb-copy"><p>Analytical questions focus on whether the disruption period coincided with demand contraction, higher cancellations, weaker delivery reliability, lower ratings, reduced activity among historically valuable customers and uneven performance across cities or partners.</p></div>
+</div></section>
+<section class="qb-section" id="objectives"><div class="section-wrap">
+ <p class="qb-kicker">03 / BUSINESS QUESTIONS & OBJECTIVES</p><h2>From broad concerns to <em>testable questions.</em></h2>
+ <div class="qb-grid">
+  <div class="qb-card"><span>DEMAND & COMMERCIAL</span><strong>01–03</strong><small>How did orders and order value change? Which cities and restaurants experienced the greatest deterioration?</small></div>
+  <div class="qb-card"><span>OPERATIONS</span><strong>04–06</strong><small>How did cancellations, delivery duration and SLA performance change across business phases?</small></div>
+  <div class="qb-card"><span>CUSTOMER EXPERIENCE</span><strong>07–10</strong><small>How did ratings, review signals, loyal-customer activity and high-value customer engagement change?</small></div>
+ </div>
+ <div class="qb-copy"><p>The project objectives are to quantify business deterioration, assess customer and partner activity, examine delivery reliability, understand customer-experience signals, evaluate commercial measures, identify segments requiring closer review and define a reusable executive monitoring framework.</p></div>
+</div></section>
+<section class="qb-section alt" id="data"><div class="section-wrap">
+ <p class="qb-kicker">04 / DATASET ARCHITECTURE</p><h2>Eight connected datasets. <em>One analytical model.</em></h2>
+ <div class="qb-copy"><p>The repository contains four dimension datasets and four fact datasets. Their documented grains define how records should be interpreted and joined. The SQL script includes a relationship catalog and table-grain checks before analytical joins are used.</p></div>
+ <div class="qb-table-wrap"><table class="qb-table"><thead><tr><th>DATASET</th><th>EXPECTED GRAIN</th><th>ANALYTICAL ROLE</th></tr></thead><tbody>
+ <tr><td>dim_customer</td><td>One row per customer</td><td>Customer attributes and segmentation</td></tr>
+ <tr><td>dim_delivery_partner_</td><td>One row per delivery partner</td><td>Partner type, vehicle and employment attributes</td></tr>
+ <tr><td>dim_restaurant</td><td>One row per restaurant</td><td>Restaurant, city, cuisine and operational attributes</td></tr>
+ <tr><td>dim_menu_item</td><td>One row per menu item</td><td>Menu and item attributes linked to restaurants</td></tr>
+ <tr><td>fact_orders</td><td>One row per order</td><td>Order dates, status and commercial measures</td></tr>
+ <tr><td>fact_order_items</td><td>Order-item detail</td><td>Quantities, item prices, discounts and item economics</td></tr>
+ <tr><td>fact_delivery_performance</td><td>One row per order</td><td>Delivery duration, SLA and operational measures</td></tr>
+ <tr><td>fact_ratings</td><td>Rating/review record by order</td><td>Rating and review-based customer-experience signals</td></tr>
+ </tbody></table></div>
+ <div class="qb-flow">
+  <div><b>DIMENSIONS</b><strong>Customer</strong><small>Customer profile and segmentation</small></div>
+  <div><b>DIMENSIONS</b><strong>Restaurant & menu</strong><small>Partner and product context</small></div>
+  <div><b>TRANSACTIONS</b><strong>Orders & items</strong><small>Demand and commercial detail</small></div>
+  <div><b>OPERATIONS</b><strong>Delivery</strong><small>Fulfilment and SLA measures</small></div>
+  <div><b>EXPERIENCE</b><strong>Ratings</strong><small>Feedback and rating signals</small></div>
+ </div>
+ <div class="qb-note"><strong>GRAIN & POPULATION CONTROL</strong><p>Order-level, order-item-level and rating-level records are not interchangeable. The repository documents different raw and SQL-ready populations—for example, 149,166 raw orders versus 144,113 order records in the SQL-ready export, and 68,842 raw ratings versus 13,791 in the SQL-ready export. These differences must be considered when comparing outputs across processing stages.</p></div>
+</div></section>
+<section class="qb-section" id="method"><div class="section-wrap">
+ <p class="qb-kicker">05 / PYTHON ANALYTICAL WORKFLOW</p><h2>Build confidence in the data, then <em>interrogate the business.</em></h2>
+ <div class="qb-copy"><p>The Python notebook follows a nine-part end-to-end workflow. It moves from business understanding and data inspection through quality assessment, preparation, feature engineering, exploratory analysis, business-question analysis, executive interpretation and data export.</p></div>
+ <div class="qb-flow">
+  <div><b>PART 01</b><strong>Business understanding</strong><small>Define the crisis context, objectives and decision questions.</small></div>
+  <div><b>PART 02</b><strong>Data understanding</strong><small>Inspect tables, fields, types, distributions and relationships.</small></div>
+  <div><b>PART 03</b><strong>Data quality</strong><small>Assess missingness, duplicates, keys, rules and consistency.</small></div>
+  <div><b>PART 04</b><strong>Cleaning & preparation</strong><small>Prepare reliable analytical populations and formats.</small></div>
+  <div><b>PART 05</b><strong>Feature engineering</strong><small>Create time, phase and business-analysis features.</small></div>
+  <div><b>PART 06</b><strong>Exploratory analysis</strong><small>Study distributions, trends and segment differences.</small></div>
+  <div><b>PART 07</b><strong>Business questions</strong><small>Analyze demand, city, restaurant, delivery and customer issues.</small></div>
+  <div><b>PART 08</b><strong>Executive insights</strong><small>Translate measured patterns into priorities and recommendations.</small></div>
+  <div><b>PART 09</b><strong>Data export & closure</strong><small>Prepare analytical outputs for SQL and BI consumption.</small></div>
+ </div>
+ <div class="qb-copy"><p>The documented analysis includes descriptive comparisons, customer-value segmentation, business-phase comparisons and operational diagnostics. The project is not presented as a predictive machine-learning model or a causal-impact experiment.</p></div>
+</div></section>
+<section class="qb-section alt" id="quality"><div class="section-wrap">
+ <p class="qb-kicker">06 / DATA QUALITY & VALIDATION</p><h2>Validation is part of the analysis, <em>not a cosmetic step.</em></h2>
+ <div class="qb-copy"><p>The project checks whether each dataset matches its intended grain and whether identifiers and relationships can support trustworthy joins. It also tests rating ranges, item quantities and prices, order financial values, delivery measures, cancelled-order consistency and item-to-order reconciliation.</p></div>
+ <div class="qb-grid">
+  <div class="qb-card"><span>STRUCTURAL CHECKS</span><strong>Keys & grain</strong><small>Row counts vs. distinct keys, NULLs, duplicates and relationship/orphan checks.</small></div>
+  <div class="qb-card"><span>BUSINESS RULES</span><strong>Domain logic</strong><small>Rating range, positive quantity, non-negative prices and operational measures.</small></div>
+  <div class="qb-card"><span>FINANCIAL CONTROLS</span><strong>Reconciliation</strong><small>Order total vs. component logic, item subtotal vs. order subtotal, cancelled-order checks.</small></div>
+ </div>
+ <div class="qb-note"><strong>DOCUMENTED RECONCILIATION ISSUE</strong><p>The repository's validation notes report 9,848 records where the supplied order total did not reconcile within the configured tolerance against the component calculation. The project preserves and flags these records rather than silently overwriting them. Accordingly, order value is an analytical commercial measure—not audited accounting revenue.</p></div>
+</div></section>
+<section class="qb-section" id="findings"><div class="section-wrap">
+ <p class="qb-kicker">07 / MAJOR BUSINESS FINDINGS</p><h2>The comparison shows broad deterioration <em>across the operating model.</em></h2>
+ <div class="qb-copy"><p>The following values are reported in the project repository's executive summary for January–May 2025 versus June–September 2025. They are descriptive comparisons within the supplied case-study data.</p></div>
+ <div class="qb-grid">
+  <div class="qb-card"><span>ORDER VOLUME</span><strong>−69.78%</strong><small>110,672 pre-crisis orders → 33,441 crisis-period orders</small></div>
+  <div class="qb-card"><span>ORDER VALUE</span><strong>−70.92%</strong><small>₹37.62M → ₹10.94M; analytical order value, not audited revenue</small></div>
+  <div class="qb-card"><span>ACTIVE CUSTOMERS</span><strong>−63.56%</strong><small>83,740 → 30,511 active customers</small></div>
+  <div class="qb-card"><span>AVERAGE DELIVERY TIME</span><strong>+52.09%</strong><small>39.53 → 60.11 minutes</small></div>
+  <div class="qb-card"><span>SLA BREACH RATE</span><strong>+31.33 pp</strong><small>56.41% → 87.74%; percentage-point increase</small></div>
+  <div class="qb-card"><span>AVERAGE RATING</span><strong>−43.77%</strong><small>4.51 → 2.54 on the supplied rating scale</small></div>
+ </div>
+ <div class="qb-bars-compare">
+  <div class="qb-compare"><div class="qb-compare-label">Orders</div><div class="qb-compare-bars">
+   <div class="qb-compare-line"><span>BASELINE</span><div class="qb-compare-track"><i style="width:100%"></i></div><b>110,672</b></div>
+   <div class="qb-compare-line crisis"><span>CRISIS</span><div class="qb-compare-track"><i style="width:30.22%"></i></div><b>33,441</b></div>
+  </div></div>
+  <div class="qb-compare"><div class="qb-compare-label">Avg. delivery</div><div class="qb-compare-bars">
+   <div class="qb-compare-line"><span>BASELINE</span><div class="qb-compare-track"><i style="width:65.8%"></i></div><b>39.53 min</b></div>
+   <div class="qb-compare-line crisis"><span>CRISIS</span><div class="qb-compare-track"><i style="width:100%"></i></div><b>60.11 min</b></div>
+  </div></div>
+  <div class="qb-compare"><div class="qb-compare-label">Avg. rating</div><div class="qb-compare-bars">
+   <div class="qb-compare-line"><span>BASELINE</span><div class="qb-compare-track"><i style="width:100%"></i></div><b>4.51</b></div>
+   <div class="qb-compare-line crisis"><span>CRISIS</span><div class="qb-compare-track"><i style="width:56.3%"></i></div><b>2.54</b></div>
+  </div></div>
+ </div>
+ <div class="qb-copy"><p>Additional retention signals in the repository report that 49 of 58 customers classified as loyal under the project's rules were classified as churned, while 4,156 of 4,188 customers classified as high-value showed declining activity. These labels depend on project-defined segmentation rules and should not be interpreted as independently verified customer-lifecycle outcomes.</p><p>Cancellation rate increased from 3.40% to 6.87% (+3.47 percentage points). This is another operational warning signal that should be reviewed alongside delivery duration and SLA breaches.</p></div>
+ <div class="qb-note"><strong>CAUSALITY & METRIC NOTE</strong><p>These comparisons establish what changed in the supplied data across the two phases. They do not prove the individual causal contribution of food safety, weather, competitor activity or any single intervention. KPI definitions and population filters should be checked in the notebook before comparing them with independently sourced company reporting.</p></div>
+</div></section>
+<section class="qb-section alt" id="sql"><div class="section-wrap">
+ <p class="qb-kicker">08 / MYSQL BUSINESS INTELLIGENCE LAYER</p><h2>From raw tables to reusable <em>analytical serving layers.</em></h2>
+ <div class="qb-copy"><p>The SQL script creates and uses the <code>quickbite_bi</code> database. It documents the eight source tables, inspects schemas and keys, catalogs relationships, validates table grain and checks key integrity, referential integrity, business rules and financial reconciliation. It then builds transformation views, analytical marts and BI-facing KPI views.</p></div>
+ <div class="qb-flow">
+  <div><b>01 / SOURCE</b><strong>8 source tables</strong><small>Customer, restaurant, menu, orders, items, delivery and ratings.</small></div>
+  <div><b>02 / VALIDATE</b><strong>Integrity controls</strong><small>Schema, grain, keys, orphans, business rules and reconciliation.</small></div>
+  <div><b>03 / TRANSFORM</b><strong>SQL views</strong><small>Enriched order, item-economics and operational layers.</small></div>
+  <div><b>04 / ANALYZE</b><strong>360° marts</strong><small>Customer, restaurant and delivery-partner marts.</small></div>
+  <div><b>05 / SERVE</b><strong>BI views</strong><small>Monthly, city, restaurant, customer, delivery and KPI snapshot.</small></div>
+ </div>
+ <h3 style="font:600 17px var(--display);margin:25px 0 10px">Core SQL objects documented in the script</h3>
+ <div class="qb-sql-list">
+  <div><code>vw_sql_order_enriched</code><small>Order-level enriched analytical layer.</small></div>
+  <div><code>vw_sql_order_item_economics</code><small>Item-level quantity, price and economics layer.</small></div>
+  <div><code>vw_sql_operational_order</code><small>Operational serving layer for delivery and order analysis.</small></div>
+  <div><code>mart_customer_360</code><small>Customer value, activity, spend and experience measures.</small></div>
+  <div><code>mart_restaurant_360</code><small>Restaurant demand, value, ratings and delivery context.</small></div>
+  <div><code>mart_delivery_partner_360</code><small>Partner assignment, delivery-time, SLA and distance metrics.</small></div>
+  <div><code>vw_bi_monthly_kpi</code><small>Monthly orders, cancellations, order value and discounts.</small></div>
+  <div><code>vw_bi_city_kpi</code><small>City-level demand, order value and operational measures.</small></div>
+  <div><code>vw_bi_restaurant_kpi / vw_bi_customer_kpi</code><small>Focused restaurant and customer reporting views.</small></div>
+  <div><code>vw_bi_delivery_kpi</code><small>Delivery partner and SLA reporting view.</small></div>
+  <div><code>vw_bi_kpi_snapshot</code><small>Compact KPI snapshot for downstream reporting.</small></div>
+  <div><code>bi_kpi_dictionary</code><small>Centralized KPI names, domains, definitions and source views.</small></div>
+ </div>
+ <div class="qb-copy"><p>The script also demonstrates CTE-based aggregation, ranking, LAG-based period comparison, running totals, NTILE customer segmentation, CASE classification, prefix indexes and EXPLAIN-based query-plan review. These are documented SQL capabilities; no measured runtime improvement is claimed without benchmark evidence.</p></div>
+ <div class="qb-note"><strong>POWER BI CLAIM BOUNDARY</strong><p>The repository contains Power BI-ready SQL views and a KPI snapshot. A published interactive Power BI (.pbix) dashboard was not present in the inspected repository, so this page does not claim that an interactive dashboard is deployed.</p></div>
+</div></section>
+<section class="qb-section" id="priorities"><div class="section-wrap">
+ <p class="qb-kicker">09 / RECOVERY PRIORITIES</p><h2>Turn measured deterioration into <em>management action.</em></h2>
+ <div class="qb-grid">
+  <div class="qb-card"><span>PRIORITY 01 / CRITICAL</span><strong>Delivery reliability</strong><small>Investigate SLA breaches and rising delivery duration; review city, partner and time-segment patterns.</small></div>
+  <div class="qb-card"><span>PRIORITY 02 / CRITICAL</span><strong>High-value customers</strong><small>Prioritize outreach analysis for historically valuable customers whose activity has declined.</small></div>
+  <div class="qb-card"><span>PRIORITY 03 / HIGH</span><strong>Restaurant recovery</strong><small>Review partner-level demand and service signals to identify restaurants needing operational support.</small></div>
+  <div class="qb-card"><span>PRIORITY 04 / HIGH</span><strong>Cancellation control</strong><small>Investigate cancellation growth together with delivery delays, service gaps and order status patterns.</small></div>
+  <div class="qb-card"><span>PRIORITY 05 / MEDIUM</span><strong>Customer trust</strong><small>Monitor ratings and review themes as customer-experience indicators during recovery.</small></div>
+  <div class="qb-card"><span>ONGOING</span><strong>Executive monitoring</strong><small>Track demand, commercial activity, customer, partner and delivery KPIs consistently across periods.</small></div>
+ </div>
+ <div class="qb-copy"><p>These are analytical recommendations based on observed patterns, not claims that the proposed interventions were deployed or that a measured business recovery was achieved.</p></div>
+</div></section>
+<section class="qb-section alt" id="limitations"><div class="section-wrap">
+ <p class="qb-kicker">10 / SCOPE, LIMITATIONS & REPORTING NOTES</p><h2>What the evidence supports—and <em>what it does not.</em></h2>
+ <div class="qb-copy"><p>The business-crisis scenario and phase definitions come from the supplied project brief. The work is descriptive and decision-support oriented, not a causal study. Customer labels such as loyal, high-value and churned are based on project-defined rules. Findings should be interpreted within the coverage and definitions of the supplied data.</p><p>Financial reconciliation checks identified inconsistencies in the supplied order records. The repository specifically documents 9,848 order-total reconciliation exceptions within the configured tolerance. Those records are flagged rather than silently adjusted; therefore, order value must not be presented as audited accounting revenue.</p><p>The raw and SQL-ready exports also have different row populations for some tables. Cross-stage comparisons must use matching populations and documented filters. The project README and validation notes are included in the source repository for technical review.</p></div>
+ <div class="qb-note"><strong>REPORT FILE AVAILABILITY</strong><p>The inspected public QuickBite repository contains the notebook, SQL script, source CSVs, README, data dictionary, validation notes and an executive-summary SVG. It does not contain the separate Business Understanding, Domain Research, Data Storytelling, Executive Presentation or Final Executive Report PDFs listed in the earlier project inventory. I have therefore not created fake PDF download links or claimed to repair files that are not present in the repository.</p></div>
+</div></section>
+<section class="qb-section" id="deliverables"><div class="section-wrap">
+ <p class="qb-kicker">11 / PROJECT DELIVERABLES</p><h2>Review the underlying work <em>directly.</em></h2>
+ <div class="qb-grid">
+  <div class="qb-card"><span>PYTHON</span><strong>Analysis notebook</strong><small>Profiling, cleaning, feature engineering, EDA and business-question analysis.</small><p><a href="https://github.com/codernav01/QuickBite-Crisis-Recovery-Analytics/blob/main/quickbite_crisis_analysis.ipynb" target="_blank" rel="noopener noreferrer">Open notebook ↗</a></p></div>
+  <div class="qb-card"><span>MYSQL</span><strong>BI analytics SQL</strong><small>Validation, transformations, analytical marts, KPI views and indexing.</small><p><a href="https://github.com/codernav01/QuickBite-Crisis-Recovery-Analytics/blob/main/sql/quickbite_bi_analytics.sql" target="_blank" rel="noopener noreferrer">Open SQL script ↗</a></p></div>
+  <div class="qb-card"><span>DOCUMENTATION</span><strong>README</strong><small>Executive summary, key findings, workflow, scope and technical review guide.</small><p><a href="https://github.com/codernav01/QuickBite-Crisis-Recovery-Analytics/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read project README ↗</a></p></div>
+  <div class="qb-card"><span>DATA GOVERNANCE</span><strong>Data dictionary</strong><small>Expected table grains, keys, purposes and main relationships.</small><p><a href="https://github.com/codernav01/QuickBite-Crisis-Recovery-Analytics/blob/main/DATA_DICTIONARY.md" target="_blank" rel="noopener noreferrer">Open data dictionary ↗</a></p></div>
+  <div class="qb-card"><span>QUALITY ASSURANCE</span><strong>Validation notes</strong><small>Documented reconciliation exceptions and analytical treatment.</small><p><a href="https://github.com/codernav01/QuickBite-Crisis-Recovery-Analytics/blob/main/VALIDATION_NOTES.md" target="_blank" rel="noopener noreferrer">Open validation notes ↗</a></p></div>
+  <div class="qb-card"><span>VISUAL SUMMARY</span><strong>Executive summary graphic</strong><small>Repository visual asset for a quick project snapshot.</small><p><a href="https://github.com/codernav01/QuickBite-Crisis-Recovery-Analytics/blob/main/assets/quickbite-executive-summary.svg" target="_blank" rel="noopener noreferrer">Open visual asset ↗</a></p></div>
+ </div>
+ <div class="qb-actions"><a class="btn btn-primary" href="https://github.com/codernav01/QuickBite-Crisis-Recovery-Analytics" target="_blank" rel="noopener noreferrer">Open complete GitHub repository ↗</a></div>
+ <div class="qb-back"><a href="index.html#quickbite-project">← Back to portfolio projects</a><a href="index.html#contact">Contact for project discussion ↗</a></div>
+ <p style="font:9px var(--mono);color:#85898e;margin-top:32px">PROJECT NOTE: This page summarizes the published repository artifacts and their documented findings. See the notebook, SQL script and validation notes for detailed methods and definitions.</p>
+</div></section>
+</main>
+<footer class="footer"><div class="section-wrap"><span>© Navjot Singh · QuickBite Express Case Study</span><a href="index.html#work">Portfolio ↗</a></div></footer>
+</body>
+</html>
