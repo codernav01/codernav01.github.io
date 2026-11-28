@@ -28,17 +28,35 @@
 .el-btn{display:inline-flex;align-items:center;gap:13px;padding:12px 16px;border:1px solid #7d5c53;color:var(--el-ivory);font-size:11px;font-weight:700;border-radius:3px}
 .el-btn.primary{background:var(--el-gold);color:#231a18;border-color:var(--el-gold)}
 .el-btn:hover{transform:translateY(-2px);border-color:var(--el-gold)}
-.el-art{position:relative;min-height:330px;border:1px solid #5e424c;border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#281d27,#422737 54%,#17191e);display:flex;align-items:center;justify-content:center}
-.el-art:before,.el-art:after{content:"";position:absolute;border:1px solid #d8b97935;border-radius:50%;width:290px;height:290px}
-.el-art:after{width:220px;height:220px}
-.el-orbit{position:absolute;border:1px dashed #d8b97955;border-radius:50%;width:355px;height:355px;transform:rotate(-24deg)}
-.el-gridlines{position:absolute;inset:0;background:linear-gradient(#d8b9790c 1px,transparent 1px),linear-gradient(90deg,#d8b9790c 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(135deg,black,transparent 85%)}
-.el-number{position:absolute;font:10px var(--mono);letter-spacing:1px;color:#d8b979}
+.el-art{position:relative;min-height:330px;border:1px solid #76505e;border-radius:13px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#704052 0%,#422735 42%,#211923 78%,#17191e 100%);display:flex;align-items:center;justify-content:center;perspective:900px;isolation:isolate}
+.el-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#f1d6c012,transparent 55%),linear-gradient(135deg,#ffffff08,transparent 42%);pointer-events:none}
+.el-art:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid #d8b9792b;box-shadow:0 0 55px #d8b9790b,inset 0 0 40px #d8b97908}
+.el-gridlines{position:absolute;inset:0;background:linear-gradient(#d8b97909 1px,transparent 1px),linear-gradient(90deg,#d8b97909 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,black,transparent 86%)}
+.el-number{position:absolute;font:10px var(--mono);letter-spacing:1px;color:#e2bd70;z-index:5;text-shadow:0 1px 8px #170e14}
 .el-number.n1{top:18px;left:18px}.el-number.n2{bottom:18px;right:18px}
-.el-seats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(13,12px);gap:7px;transform:rotate(-8deg)}
-.el-seats i{width:11px;height:11px;border-radius:3px;background:#d8b979;box-shadow:0 0 12px #d8b97955}
-.el-seats i:nth-child(3n){background:#b76d7a}.el-seats i:nth-child(4n){background:#e8d9c4}.el-seats i:nth-child(7n){background:#8c6675}
-.el-art-caption{position:absolute;bottom:17px;left:20px;right:20px;display:flex;justify-content:space-between;color:#d9c6b5;font:8px var(--mono);letter-spacing:1px}
+.el-orbit{position:absolute;width:270px;height:270px;border:1px solid #d8b97932;border-radius:50%;transform:rotateX(66deg) rotateZ(-20deg);box-shadow:0 0 28px #d8b9790a}
+.el-orbit:before{content:"";position:absolute;inset:24px;border:1px dashed #d8b97925;border-radius:50%}
+.el-particle-system{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;z-index:3}
+.el-bubble-orbit{position:absolute;width:1px;height:1px;transform-style:preserve-3d;animation:el-orbit-spin 24s linear infinite}
+.el-bubble-orbit.inner{animation-duration:18s;animation-direction:reverse}
+.el-bubble-orbit.outer{animation-duration:31s}
+.el-bubble{--bubble-size:13px;position:absolute;left:0;top:0;width:var(--bubble-size);height:var(--bubble-size);margin:calc(var(--bubble-size) / -2);border-radius:50%;transform:rotate(var(--angle)) translateX(var(--radius)) translateZ(var(--depth));background:radial-gradient(circle at 28% 24%,#fff9e7 0%,#f0d59c 15%,#c89a56 43%,#8d5c49 76%,#50333e 100%);box-shadow:inset -3px -4px 7px #1b101c99,inset 2px 2px 4px #fff8d866,0 5px 12px #0d091366,0 0 15px #d8b97935;opacity:.94;will-change:transform}
+.el-bubble:nth-child(3n){background:radial-gradient(circle at 28% 24%,#f8e8eb,#d69ca8 24%,#9b596b 65%,#4b2939 100%);box-shadow:inset -3px -4px 7px #1b101c99,inset 2px 2px 4px #fff8d866,0 5px 12px #0d091366,0 0 15px #c77d9135}
+.el-bubble:nth-child(4n){background:radial-gradient(circle at 28% 24%,#fffdf2,#e9e0cb 23%,#b7a38d 67%,#594454 100%)}
+.el-bubble:nth-child(5n){--bubble-size:10px}
+.el-bubble:nth-child(7n){--bubble-size:16px}
+.el-bubble-orbit.outer .el-bubble{--radius:132px}
+.el-bubble-orbit.inner .el-bubble{--radius:82px}
+.el-bubble-orbit.middle .el-bubble{--radius:108px}
+.el-bubble-orbit.middle{animation-duration:26s;animation-direction:reverse}
+.el-bubble-orbit.outer .el-bubble:nth-child(odd){--depth:18px}
+.el-bubble-orbit.inner .el-bubble:nth-child(even){--depth:-16px}
+.el-bubble-core{position:absolute;width:42px;height:42px;border-radius:50%;z-index:2;background:radial-gradient(circle at 30% 25%,#fff1c9 0%,#d9ad70 17%,#875267 55%,#30202d 100%);box-shadow:inset -7px -9px 13px #170e1dcc,inset 3px 3px 8px #fff4cf77,0 0 30px #d8b97955,0 0 70px #d8b97922;animation:el-core-pulse 5s ease-in-out infinite}
+.el-art-caption{position:absolute;bottom:17px;left:20px;right:20px;display:flex;justify-content:space-between;color:#e4d1c8;font:8px var(--mono);letter-spacing:1px;z-index:5;text-shadow:0 1px 7px #170e14}
+@keyframes el-orbit-spin{from{transform:rotate(0deg) rotateX(12deg)}to{transform:rotate(360deg) rotateX(12deg)}}
+@keyframes el-core-pulse{0%,100%{transform:scale(.92);filter:brightness(.92)}50%{transform:scale(1.08);filter:brightness(1.18)}}
+@media(max-width:650px){.el-art{min-height:280px}.el-bubble-orbit.outer .el-bubble{--radius:104px}.el-bubble-orbit.inner .el-bubble{--radius:64px}.el-bubble-orbit.middle .el-bubble{--radius:85px}.el-orbit{width:225px;height:225px}}
+@media(prefers-reduced-motion:reduce){.el-bubble-orbit,.el-bubble-core{animation:none}}
 .el-jump{position:sticky;top:76px;z-index:9;background:#111317ee;backdrop-filter:blur(12px);border-bottom:1px solid #3d3438}
 .el-jump-inner{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
 .el-jump a{flex:0 0 auto;padding:7px 10px;border:1px solid #54434a;border-radius:4px;color:#ded3cb;font:9px var(--mono)}
@@ -129,9 +147,10 @@
    <div class="el-meta"><span>NAVJOT SINGH</span><span>PYTHON / JUPYTER</span><span>MYSQL / SQL</span><span>3 SOURCE DATASETS</span><span>NEUTRAL DESCRIPTIVE ANALYSIS</span></div>
    <div class="el-actions"><a class="el-btn primary" href="#overview">Explore research overview ↓</a><a class="el-btn" href="https://github.com/codernav01/Election-Intelligence-Analytics" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a></div>
   </div>
-  <div class="el-art" role="img" aria-label="Abstract election data visualization with a field of constituency markers in burgundy, ivory and gold">
-   <div class="el-gridlines"></div><div class="el-orbit"></div><span class="el-number n1">TN / 2021—2026</span><span class="el-number n2">234 AC REFERENCE ROWS</span>
-   <div class="el-seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="el-art" role="img" aria-label="Three-dimensional animated orbit of small glass-like election data spheres in burgundy, ivory and gold">
+   <div class="el-gridlines"></div><div class="el-orbit"></div>
+   <span class="el-number n1">TN / 2021—2026</span><span class="el-number n2">234 AC REFERENCE ROWS</span>
+   <div class="el-particle-system" aria-hidden="true"><div class="el-bubble-orbit outer" aria-hidden="true"><span class="el-bubble" style="--angle:0deg;--depth:-18px"></span><span class="el-bubble" style="--angle:45deg;--depth:-6px"></span><span class="el-bubble" style="--angle:90deg;--depth:6px"></span><span class="el-bubble" style="--angle:135deg;--depth:18px"></span><span class="el-bubble" style="--angle:180deg;--depth:-18px"></span><span class="el-bubble" style="--angle:225deg;--depth:-6px"></span><span class="el-bubble" style="--angle:270deg;--depth:6px"></span><span class="el-bubble" style="--angle:315deg;--depth:18px"></span><span class="el-bubble" style="--angle:22deg;--depth:-18px"></span><span class="el-bubble" style="--angle:67deg;--depth:-6px"></span><span class="el-bubble" style="--angle:112deg;--depth:6px"></span><span class="el-bubble" style="--angle:157deg;--depth:18px"></span><span class="el-bubble" style="--angle:202deg;--depth:-18px"></span><span class="el-bubble" style="--angle:247deg;--depth:-6px"></span><span class="el-bubble" style="--angle:292deg;--depth:6px"></span><span class="el-bubble" style="--angle:337deg;--depth:18px"></span></div><div class="el-bubble-orbit middle" aria-hidden="true"><span class="el-bubble" style="--angle:0deg;--depth:-18px"></span><span class="el-bubble" style="--angle:45deg;--depth:-6px"></span><span class="el-bubble" style="--angle:90deg;--depth:6px"></span><span class="el-bubble" style="--angle:135deg;--depth:18px"></span><span class="el-bubble" style="--angle:180deg;--depth:-18px"></span><span class="el-bubble" style="--angle:225deg;--depth:-6px"></span><span class="el-bubble" style="--angle:270deg;--depth:6px"></span><span class="el-bubble" style="--angle:315deg;--depth:18px"></span><span class="el-bubble" style="--angle:22deg;--depth:-18px"></span><span class="el-bubble" style="--angle:67deg;--depth:-6px"></span><span class="el-bubble" style="--angle:112deg;--depth:6px"></span><span class="el-bubble" style="--angle:157deg;--depth:18px"></span><span class="el-bubble" style="--angle:202deg;--depth:-18px"></span><span class="el-bubble" style="--angle:247deg;--depth:-6px"></span><span class="el-bubble" style="--angle:292deg;--depth:6px"></span><span class="el-bubble" style="--angle:337deg;--depth:18px"></span></div><div class="el-bubble-orbit inner" aria-hidden="true"><span class="el-bubble" style="--angle:0deg;--depth:-18px"></span><span class="el-bubble" style="--angle:45deg;--depth:-6px"></span><span class="el-bubble" style="--angle:90deg;--depth:6px"></span><span class="el-bubble" style="--angle:135deg;--depth:18px"></span><span class="el-bubble" style="--angle:180deg;--depth:-18px"></span><span class="el-bubble" style="--angle:225deg;--depth:-6px"></span><span class="el-bubble" style="--angle:270deg;--depth:6px"></span><span class="el-bubble" style="--angle:315deg;--depth:18px"></span><span class="el-bubble" style="--angle:22deg;--depth:-18px"></span><span class="el-bubble" style="--angle:67deg;--depth:-6px"></span><span class="el-bubble" style="--angle:112deg;--depth:6px"></span><span class="el-bubble" style="--angle:157deg;--depth:18px"></span><span class="el-bubble" style="--angle:202deg;--depth:-18px"></span><span class="el-bubble" style="--angle:247deg;--depth:-6px"></span><span class="el-bubble" style="--angle:292deg;--depth:6px"></span><span class="el-bubble" style="--angle:337deg;--depth:18px"></span></div><div class="el-bubble-core"></div></div>
    <div class="el-art-caption"><span>GEOGRAPHIC STORY</span><span>FLIP STORY</span><span>VOTE SHARE</span></div>
   </div>
  </div>
