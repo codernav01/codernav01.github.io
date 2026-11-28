@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Navjot Singh">
+<meta name="description" content="AirPure Innovations — a four-dataset Python business intelligence case study exploring Indian air quality, public-health surveillance, vehicle registrations, population context and exploratory market signals.">
+<meta name="theme-color" content="#101214">
+<link rel="canonical" href="https://codernav01.github.io/airpure-innovations.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AirPure Innovations — Environmental & Market Intelligence | Navjot Singh">
+<meta property="og:description" content="Four connected datasets. Nine analytical questions. A Python-led environmental and market intelligence case study.">
+<meta property="og:url" content="https://codernav01.github.io/airpure-innovations.html">
+<title>AirPure Innovations — Environmental & Market Intelligence | Navjot Singh</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--air-teal:#52c6bd;--air-teal-deep:#168f8c;--air-leaf:#b7d78d;--air-sky:#a8d9e8;--air-navy:#19334b}
+.air-hero{padding:76px 0 58px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 82% 20%,#1c514b35,transparent 43%),radial-gradient(ellipse at 65% 85%,#193b5838,transparent 42%)}
+.air-hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.air-eyebrow{font:10px var(--mono);letter-spacing:1.3px;color:var(--air-teal)}
+.air-status{display:inline-flex;align-items:center;gap:9px;margin:15px 0 0;padding:8px 11px;border:1px solid #397c75;background:#16312f;color:#bcece2;font:9px var(--mono);letter-spacing:.8px}
+.air-status i{width:7px;height:7px;border-radius:50%;background:var(--air-leaf);box-shadow:0 0 0 4px #b7d78d20}
+.air-hero h1{font:700 clamp(40px,5vw,67px)/1.04 var(--display);letter-spacing:-2.8px;margin:18px 0;max-width:780px}
+.air-hero h1 em{font-style:normal;color:var(--air-teal)}
+.air-lead{max-width:720px;color:#bac4c9;font-size:15px;line-height:1.9;margin:0}
+.air-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}
+.air-meta span{font:9px var(--mono);letter-spacing:.55px;border:1px solid #40565a;color:#d1dedc;padding:7px 9px}
+.air-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+.air-art{min-height:345px;border:1px solid #35615e;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(180deg,#1b3546 0%,#1a3c43 58%,#152d31 100%);display:grid;place-items:center}
+.air-art:before{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(0deg,#0e1c20,transparent)}
+.air-sun{position:absolute;width:150px;height:150px;border-radius:50%;top:30px;right:40px;background:radial-gradient(circle,#d5edc27a 0%,#75bdb13d 45%,transparent 72%)}
+.air-city{position:absolute;bottom:0;left:0;right:0;height:42%;display:flex;align-items:end;justify-content:center;gap:7px;opacity:.85}
+.air-city i{display:block;width:9%;background:linear-gradient(180deg,#417d7b,#1b3d45);border:1px solid #69aaa166;border-bottom:0}
+.air-city i:nth-child(1){height:55%}.air-city i:nth-child(2){height:80%}.air-city i:nth-child(3){height:67%}.air-city i:nth-child(4){height:95%}.air-city i:nth-child(5){height:60%}.air-city i:nth-child(6){height:75%}.air-city i:nth-child(7){height:48%}.air-city i:nth-child(8){height:70%}
+.air-purifier{position:relative;z-index:2;width:128px;height:196px;border-radius:34px 34px 24px 24px;background:linear-gradient(100deg,#d8e9e5,#f6f7ef 45%,#a8c6c0);box-shadow:0 22px 50px #0007;border:1px solid #d9f5e9;display:flex;flex-direction:column;align-items:center;padding:18px 10px 12px}
+.air-purifier:before{content:"";width:65px;height:65px;border-radius:50%;border:5px solid #7eb8aa;border-top-color:#d3e6d4;border-right-color:#b4d2bd;box-shadow:inset 0 0 0 5px #e3f0e8;margin-bottom:12px}
+.air-purifier:after{content:"";position:absolute;bottom:13px;width:72px;height:47px;border-radius:5px;background:repeating-linear-gradient(0deg,#789b91 0 2px,#d5e7df 2px 5px);opacity:.75}
+.air-purifier span{font:700 9px var(--mono);letter-spacing:1px;color:#266a65}
+.air-particle{position:absolute;z-index:3;width:9px;height:9px;border-radius:50%;background:#b8e4d0;box-shadow:0 0 14px #8edacb;animation:air-float 5s ease-in-out infinite}
+.air-particle.p1{top:22%;left:20%}.air-particle.p2{top:39%;left:31%;animation-delay:1s}.air-particle.p3{top:18%;right:25%;animation-delay:2s}.air-particle.p4{top:51%;right:18%;animation-delay:3s}
+.air-art-label{position:absolute;z-index:4;left:18px;top:17px;font:9px var(--mono);letter-spacing:1px;color:#bce6dc}
+.air-art-caption{position:absolute;z-index:4;bottom:13px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;font:8px var(--mono);letter-spacing:.6px;color:#c6dcd4}
+@keyframes air-float{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-18px);opacity:1}}
+.air-jump{position:sticky;top:76px;z-index:9;background:#11171eee;backdrop-filter:blur(12px);border-bottom:1px solid #303a47}
+.air-jump-inner{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.air-jump a{flex:0 0 auto;padding:7px 10px;border:1px solid #35454a;border-radius:4px;color:#c4d2d0;font:9px var(--mono)}
+.air-jump a:hover{color:var(--air-teal);border-color:var(--air-teal)}
+.air-section{padding:68px 0;border-bottom:1px solid var(--line)}
+.air-section.alt{background:#171e21}
+.air-section h2{font:650 clamp(28px,3.3vw,42px)/1.12 var(--display);letter-spacing:-1.3px;margin:0 0 14px}
+.air-section h2 em{font-style:normal;color:var(--air-teal)}
+.air-copy{max-width:930px;color:#bbc5c8;font-size:13px;line-height:1.9}
+.air-copy p{margin:0 0 13px}
+.air-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:25px 0 12px}
+.air-kpi{padding:19px;background:#1c292b;border:1px solid #36504e;border-radius:8px}
+.air-kpi span{display:block;font:9px var(--mono);letter-spacing:.75px;color:var(--air-teal)}
+.air-kpi strong{display:block;font:700 clamp(23px,2.8vw,33px) var(--display);color:#f0f5f0;margin:8px 0 4px}
+.air-kpi small{font-size:10px;color:#aebdc0;line-height:1.5}
+.air-note{padding:18px 21px;margin-top:20px;background:#222d2d;border-left:3px solid var(--air-leaf)}
+.air-note strong{display:block;font:9px var(--mono);letter-spacing:.9px;color:#d1e9bd;margin-bottom:7px}
+.air-note p{font-size:11px;line-height:1.8;color:#c2ceca;margin:0}
+.air-two{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
+.air-panel{padding:21px;background:#1c2629;border:1px solid #384b4b;border-radius:8px}
+.air-panel h3{font:650 17px var(--display);margin:0 0 10px;color:#edf4ef}
+.air-panel p{font-size:11px;line-height:1.8;color:#b9c6c5;margin:0}
+.air-panel ul{margin:8px 0 0;padding-left:18px;font-size:11px;line-height:1.85;color:#c0ceca}
+.air-table-wrap{overflow-x:auto;border:1px solid #3a4e4d;border-radius:8px;margin-top:19px}
+.air-table{width:100%;min-width:680px;border-collapse:collapse;font-size:11px}
+.air-table th,.air-table td{text-align:left;padding:11px 13px;border-bottom:1px solid #303f41;vertical-align:top}
+.air-table th{background:#203337;color:var(--air-teal);font:9px var(--mono);letter-spacing:.7px}
+.air-table td{color:#c5cfce;line-height:1.65}
+.air-table tr:last-child td{border-bottom:0}
+.air-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.air-flow-step{padding:16px 14px;min-height:112px;background:#1d2a2b;border:1px solid #3c5a57;border-radius:7px}
+.air-flow-step span{font:9px var(--mono);color:var(--air-teal)}
+.air-flow-step strong{display:block;font:600 13px var(--display);margin:8px 0 5px;color:#eff5ef}
+.air-flow-step small{display:block;font-size:10px;line-height:1.6;color:#b7c5c3}
+.air-story{margin-top:27px}
+.air-story-head{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid #3c4c4d;padding-bottom:12px;margin-bottom:14px}
+.air-story-head span{font:9px var(--mono);letter-spacing:.8px;color:var(--air-teal)}
+.air-story-head strong{font:600 13px var(--display);color:#dce8e3}
+.air-analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.air-analysis{padding:19px;background:#1b2528;border:1px solid #384a4b;border-radius:8px}
+.air-analysis .tag{font:9px var(--mono);color:var(--air-leaf);letter-spacing:.8px}
+.air-analysis h3{font:650 16px var(--display);color:#edf4ef;margin:8px 0}
+.air-analysis p{font-size:11px;line-height:1.75;color:#bac6c4;margin:0}
+.air-result{margin-top:11px;padding:11px 12px;background:#253536;border:1px solid #3f5a56;color:#d3e7dc;font-size:10px;line-height:1.7}
+.air-result b{color:#bce5ca}
+.air-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.air-tags span{font:9px var(--mono);padding:6px 8px;background:#253638;border:1px solid #405b57;border-radius:4px;color:#cce0d7}
+.air-rank{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.air-rank article{padding:18px;background:#1c282a;border:1px solid #3b514e;border-radius:8px}
+.air-rank h3{font:600 13px var(--display);color:#edf4ef;margin:0 0 9px}
+.air-rank ol{padding-left:19px;margin:0;color:#c5d0cc;font-size:10px;line-height:1.85}
+.air-rank li span{color:var(--air-teal);font-family:var(--mono)}
+.air-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:23px}
+.air-insight{padding:19px;background:#1d292b;border:1px solid #3b504d;border-radius:8px}
+.air-insight span{font:9px var(--mono);color:var(--air-teal);letter-spacing:.8px}
+.air-insight h3{font:650 15px var(--display);margin:8px 0;color:#eff4ef}
+.air-insight p{font-size:10px;line-height:1.7;color:#bbc7c3;margin:0}
+.air-resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:21px}
+.air-resource{padding:19px;background:#1c2729;border:1px solid #3a4d4d;border-radius:8px}
+.air-resource strong{display:block;font:600 14px var(--display);color:#edf4ef}
+.air-resource p{font-size:10px;color:#b3c1bf;line-height:1.7;margin:7px 0 12px}
+.air-resource a{font-size:10px;color:var(--air-teal);font-weight:700}
+.air-resource a+a{margin-left:12px}
+.air-footer{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-top:25px}
+.air-footer a{font-size:11px;color:var(--air-teal)}
+.air-small{color:#899b99;font:9px var(--mono);letter-spacing:.3px}
+@media(max-width:900px){.air-hero-grid{grid-template-columns:1fr}.air-art{max-width:600px}.air-kpis{grid-template-columns:repeat(2,1fr)}.air-flow{grid-template-columns:repeat(2,1fr)}.air-insights{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.air-hero{padding-top:50px}.air-two,.air-analysis-grid,.air-resource-grid{grid-template-columns:1fr}.air-kpis{grid-template-columns:1fr 1fr}.air-rank{grid-template-columns:1fr}.air-insights{grid-template-columns:1fr}.air-jump{top:76px}.air-footer{align-items:flex-start;flex-direction:column}.air-section{padding:52px 0}.air-art{min-height:290px}}
+@media(prefers-reduced-motion:reduce){.air-particle{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+ <a class="brand" href="index.html" aria-label="Navjot Singh home">nav<span>.</span></a>
+ <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="#overview">Overview</a><a href="#data">Data</a><a href="#analysis">Analysis</a><a href="#insights">Insights</a><a href="#resources">Resources</a></nav>
+ <a class="header-resume" href="Navjot-Singh-Resume.pdf" target="_blank" rel="noopener">Resume <span>↗</span></a>
+</header>
+<main id="main">
+<section class="section-wrap air-hero" id="top">
+ <div class="air-hero-grid">
+  <div>
+   <p class="air-eyebrow">ENVIRONMENTAL ANALYTICS / BUSINESS INTELLIGENCE CASE STUDY</p>
+   <span class="air-status"><i></i> PYTHON ANALYTICS · FOUR DATA SOURCES · NINE QUESTIONS</span>
+   <h1>AirPure Innovations — <em>Environmental & Market Intelligence.</em></h1>
+   <p class="air-lead">Turning environmental, public-health, mobility and population data into a structured view of India's air-quality patterns and exploratory regional market signals. A multi-dataset Python case study built around evidence, careful integration and responsible business interpretation.</p>
+   <div class="air-meta"><span>NAVJOT SINGH</span><span>PYTHON / PANDAS</span><span>FOUR DATASETS</span><span>EDA & STATISTICS</span><span>BUSINESS INTELLIGENCE</span></div>
+   <div class="air-actions"><a class="btn btn-primary" href="#overview">Explore project <span>↓</span></a><a class="btn btn-quiet" href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis" target="_blank" rel="noopener noreferrer">Explore GitHub <span>↗</span></a></div>
+  </div>
+  <div class="air-art" role="img" aria-label="Illustrative air purifier in front of a city skyline, with clean-air particles and connected environmental data">
+   <div class="air-sun"></div><div class="air-art-label">AIRPURE / CLEAN AIR INTELLIGENCE</div>
+   <div class="air-particle p1"></div><div class="air-particle p2"></div><div class="air-particle p3"></div><div class="air-particle p4"></div>
+   <div class="air-city"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="air-purifier"><span>AIRPURE</span></div>
+   <div class="air-art-caption"><span>ENVIRONMENT</span><span>HEALTH</span><span>MOBILITY</span><span>POPULATION</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="air-jump"><div class="section-wrap air-jump-inner">
+ <a href="#overview">Overview</a><a href="#business">Business Context</a><a href="#data">Data Sources</a><a href="#workflow">Workflow</a><a href="#analysis">Nine Questions</a><a href="#findings">Key Findings</a><a href="#strategy">Recommendations</a><a href="#limitations">Limitations</a><a href="#resources">Resources</a>
+</div></div>
+
+<section class="section-wrap air-section" id="overview">
+ <p class="air-eyebrow">01 / PROJECT OVERVIEW</p>
+ <h2>Four data domains. <em>One evidence-led analytical framework.</em></h2>
+ <div class="air-copy">
+  <p>AirPure Innovations is framed as a proposed air-purification business exploring how regional environmental conditions and demographic context could inform product positioning and market expansion. The project brings together four public-data domains: Air Quality Index (AQI), Integrated Disease Surveillance Programme (IDSP), Vahan vehicle registrations and population projections.</p>
+  <p>The completed notebook uses Python to inspect, clean, aggregate, compare and visualise these datasets. Nine analytical questions examine pollution hotspots, pollutant patterns, weekday/weekend differences, monthly variation, Bengaluru AQI categories, public-health indicators, vehicle-registration associations and an exploratory state-level opportunity score.</p>
+  <p>The project is an analytical case study—not a deployed air-purifier product, a production forecasting system or a scientifically validated estimate of commercial demand.</p>
+ </div>
+ <div class="air-kpis">
+  <div class="air-kpi"><span>DATA SOURCES</span><strong>04</strong><small>AQI, IDSP, Vahan and population</small></div>
+  <div class="air-kpi"><span>AQI RECORDS</span><strong>235,785</strong><small>Initial loaded rows · 9 columns</small></div>
+  <div class="air-kpi"><span>IDSP RECORDS</span><strong>6,474</strong><small>Initial loaded rows · 12 columns</small></div>
+  <div class="air-kpi"><span>VAHAN RECORDS</span><strong>64,841</strong><small>Initial loaded rows · 9 columns</small></div>
+  <div class="air-kpi"><span>POPULATION RECORDS</span><strong>8,892</strong><small>Initial loaded rows · 7 columns</small></div>
+  <div class="air-kpi"><span>ANALYTICAL QUESTIONS</span><strong>09</strong><small>Implemented in the Python notebook</small></div>
+  <div class="air-kpi"><span>NOTEBOOK</span><strong>101</strong><small>58 Markdown cells · 43 code cells</small></div>
+  <div class="air-kpi"><span>CORE STACK</span><strong>05</strong><small>Python, Pandas, NumPy, Matplotlib, Seaborn</small></div>
+ </div>
+ <div class="air-note"><strong>DATA COUNT DEFINITION</strong><p>Dataset row counts are the initial dimensions recorded in the notebook's saved outputs before cleaning and duplicate removal. They are not final post-cleaning record counts.</p></div>
+</section>
+
+<section class="air-section alt" id="business">
+ <div class="section-wrap">
+  <p class="air-eyebrow">02 / BUSINESS CONTEXT</p>
+  <h2>Understanding the business problem <em>behind the data.</em></h2>
+  <div class="air-copy"><p>The proposal frames AirPure Innovations as a startup planning to enter India's air-purification market. Its business challenge is to avoid a generic, one-size-fits-all approach and instead understand how pollution behaviour, population context and regional conditions differ across locations.</p></div>
+  <div class="air-two">
+   <article class="air-panel"><h3>The problem framing</h3><ul><li>Pollution severity and prominent pollutants vary by region and season.</li><li>Population distribution provides context for the scale of potential exposure.</li><li>Vehicle registrations offer a mobility-related indicator, but not a direct measure of emissions.</li><li>Health-surveillance records add public-health context, with important geographic and temporal matching constraints.</li><li>National-level assumptions can hide meaningful local variation.</li></ul></article>
+   <article class="air-panel"><h3>The business objective</h3><ul><li>Identify locations with relatively high and low AQI in the analysed data.</li><li>Understand prominent pollutant combinations across selected South Indian states.</li><li>Review monthly and weekday/weekend patterns.</li><li>Explore state-level relationships between AQI, health indicators, vehicles and population.</li><li>Develop initial evidence to guide further market research and product-positioning decisions.</li></ul></article>
+  </div>
+  <div class="air-note"><strong>BUSINESS FRAMING, NOT A CLAIM OF COMMERCIAL OPERATIONS</strong><p>AirPure Innovations is the proposed business context for this project. The website does not imply that the company has launched products, completed a commercial rollout, generated sales or validated customer demand.</p></div>
+ </div>
+</section>
+
+<section class="section-wrap air-section" id="data">
+ <p class="air-eyebrow">03 / DATA SOURCES & DATA QUALITY</p>
+ <h2>Four datasets. <em>Different grains, different meanings.</em></h2>
+ <div class="air-copy"><p>The notebook initially loads four CSV datasets from local paths. Each source has a distinct observation grain and field structure. They are cleaned separately before selected state- and area-level aggregations are compared or merged.</p></div>
+ <div class="air-table-wrap">
+  <table class="air-table">
+   <thead><tr><th>DATASET</th><th>INITIAL SIZE</th><th>KEY FIELDS</th><th>ANALYTICAL ROLE</th></tr></thead>
+   <tbody>
+    <tr><td>Air Quality Index (AQI)</td><td>235,785 × 9</td><td>Date, state, area, monitoring stations, prominent pollutants, AQI value, status</td><td>Pollution severity, regional rankings, pollutant comparisons and monthly patterns</td></tr>
+    <tr><td>Integrated Disease Surveillance Programme (IDSP)</td><td>6,474 × 12</td><td>Year, week, outbreak/reporting dates, state, district, disease, cases, deaths</td><td>Disease-case summaries and exploratory comparison with AQI aggregates</td></tr>
+    <tr><td>Vahan vehicle registrations</td><td>64,841 × 9</td><td>Year, month, state, RTO, vehicle class, fuel, value</td><td>State-level registration totals and mobility-related context</td></tr>
+    <tr><td>Population projection</td><td>8,892 × 7</td><td>Year, month, state, gender, value</td><td>Population context aggregated at state level</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="air-two">
+  <article class="air-panel"><h3>Initial quality observations</h3><ul><li>AQI note field is entirely empty in the saved profile; the IDSP file has missing reporting dates and a small number of missing district/disease values.</li><li>Vahan and population note fields are entirely empty in the initial profiles.</li><li>State and area text is standardised to title case; duplicate rows are removed.</li><li>AQI dates are parsed and negative AQI values are excluded.</li></ul></article>
+  <article class="air-panel"><h3>Cleaning operations in the notebook</h3><ul><li>AQI missing numeric values are median-filled after numeric conversion.</li><li>IDSP cases and deaths are converted to numeric and missing values are filled with zero.</li><li>Vahan and population numeric values are converted and median-filled.</li><li>These choices are part of the implemented notebook and should be considered when interpreting aggregated results.</li></ul></article>
+ </div>
+ <div class="air-note"><strong>PROVENANCE</strong><p>The GitHub repository contains the four source ZIP archives and project documentation. The README does not document original download URLs or licences for every source file, so this overview does not invent them.</p></div>
+</section>
+
+<section class="air-section alt" id="workflow">
+ <div class="section-wrap">
+  <p class="air-eyebrow">04 / END-TO-END ANALYTICAL WORKFLOW</p>
+  <h2>From raw environmental data to <em>business interpretation.</em></h2>
+  <div class="air-flow">
+   <div class="air-flow-step"><span>01 / DEFINE</span><strong>Business understanding</strong><small>Translate the AirPure business problem into nine analytical questions.</small></div>
+   <div class="air-flow-step"><span>02 / LOAD</span><strong>Dataset acquisition</strong><small>Load AQI, IDSP, Vahan and population CSV files into Pandas.</small></div>
+   <div class="air-flow-step"><span>03 / PROFILE</span><strong>Initial data audit</strong><small>Review shapes, columns, types, missing values and duplicates.</small></div>
+   <div class="air-flow-step"><span>04 / CLEAN</span><strong>Preprocessing</strong><small>Standardise labels, parse dates, convert numeric fields and handle missing values.</small></div>
+   <div class="air-flow-step"><span>05 / EXPLORE</span><strong>Exploratory analysis</strong><small>Aggregate AQI by area, state, pollutant, month and day type.</small></div>
+   <div class="air-flow-step"><span>06 / CONNECT</span><strong>Cross-source analysis</strong><small>Join selected state-level summaries and inspect associations.</small></div>
+   <div class="air-flow-step"><span>07 / VISUALISE</span><strong>Charts & statistics</strong><small>Use Matplotlib and Seaborn for comparisons, plots and correlation heatmaps.</small></div>
+   <div class="air-flow-step"><span>08 / INTERPRET</span><strong>Business insights</strong><small>Translate findings into cautious market-research and product-strategy recommendations.</small></div>
+  </div>
+  <div class="air-note"><strong>IMPLEMENTED TOOLING</strong><p>The repository notebook imports Python, Pandas, NumPy, Matplotlib and Seaborn. SQL, Power BI, Tableau, Plotly, Streamlit, machine learning and live AQI systems appear in proposal material as broader plans or concepts; they are not evidenced as implemented in the committed notebook and repository files.</p></div>
+ </div>
+</section>
+
+<section class="section-wrap air-section" id="analysis">
+ <p class="air-eyebrow">05 / NINE ANALYTICAL QUESTIONS</p>
+ <h2>Three analytical stories. <em>Nine notebook questions.</em></h2>
+ <div class="air-copy"><p>The findings below are taken from the saved notebook outputs. The first six questions focus on environmental patterns, the seventh explores health-surveillance indicators, and the final two examine mobility and a composite opportunity score.</p></div>
+
+ <div class="air-story">
+  <div class="air-story-head"><span>STORY A / ENVIRONMENTAL INTELLIGENCE</span><strong>Q1–Q6</strong></div>
+  <div class="air-analysis-grid">
+   <article class="air-analysis"><span class="tag">Q1 · AREA RANKING</span><h3>Top and bottom five AQI areas</h3><p>The notebook filters AQI records from the latest available date minus six months, groups by area and ranks average AQI. The highest and lowest areas help identify where further local investigation may be useful.</p>
+    <div class="air-result"><b>Highest average AQI:</b> Bahadurgarh 277.53 · Byrnihat 274.13 · Delhi 262.12 · Hajipur 246.67 · Sonipat 245.35</div>
+    <div class="air-result"><b>Lowest average AQI:</b> Tirunelveli 32.75 · Madikeri 41.37 · Vijayapura 43.13 · Palkalaiperur 44.14 · Chamarajanagar 45.09</div>
+   </article>
+   <article class="air-analysis"><span class="tag">Q2 · POLLUTANT PROFILE</span><h3>Prominent pollutants in five South Indian states</h3><p>Average AQI is grouped by state and prominent-pollutant combination for Andhra Pradesh, Telangana, Karnataka, Kerala and Tamil Nadu. The notebook then selects the top two combinations per state by the grouped average AQI.</p>
+    <div class="air-result"><b>Examples from saved output:</b> Andhra Pradesh — PM10, NO2, PM2.5 and O3 combination (132.00), then PM2.5 (110.48); Tamil Nadu — NO2 (113.00), then PM2.5 (92.51); Telangana — PM2.5 (109.22), then PM2.5 + O3 (97.72).</div>
+   </article>
+   <article class="air-analysis"><span class="tag">Q3 · WEEKDAY / WEEKEND</span><h3>AQI behaviour in selected metro areas</h3><p>The notebook compares average AQI across Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad, Ahmedabad and Pune after classifying dates as weekdays or weekends.</p>
+    <div class="air-result"><b>Saved averages:</b> Weekday 108.715 · Weekend 108.586. The difference is very small in this aggregate and does not support a meaningful weekend-effect claim.</div>
+   </article>
+   <article class="air-analysis"><span class="tag">Q4 · MONTHLY PATTERN</span><h3>Months with higher average AQI</h3><p>AQI observations are grouped by calendar month across the available records. The saved ranking highlights stronger average pollution levels in late autumn and winter months.</p>
+    <div class="air-result"><b>Highest monthly averages:</b> November 161.12 · January 152.39 · December 150.65. These are averages in the notebook dataset, not a causal seasonal model.</div>
+   </article>
+   <article class="air-analysis"><span class="tag">Q5 · CITY CATEGORY</span><h3>Bengaluru AQI categories, March–May 2025</h3><p>The notebook applies its own AQI category function to Bengaluru records from 1 March to 31 May 2025. The categories are based on the notebook's thresholds, not a separately verified regulatory classification.</p>
+    <div class="air-result"><b>Saved counts:</b> Moderate 48 observations · Poor 13 observations. The notebook labels the chart's count axis as days, but the underlying rows are AQI observations.</div>
+   </article>
+   <article class="air-analysis"><span class="tag">Q6 · SEVERITY RANKING</span><h3>Fifteen areas with the highest mean AQI</h3><p>The notebook groups the full AQI dataset by area, calculates average AQI and selects the top 15. This is an overall dataset ranking, distinct from Q1's latest-six-month filter.</p>
+    <div class="air-result"><b>Top five in saved output:</b> Byrnihat 240.00 · Begusarai 206.68 · Delhi 206.42 · Greater Noida 201.60 · Sri Ganganagar 197.94.</div>
+   </article>
+  </div>
+  <div class="air-rank">
+   <article><h3>Full top-five recent-period ranking</h3><ol><li>Bahadurgarh <span>277.53</span></li><li>Byrnihat <span>274.13</span></li><li>Delhi <span>262.12</span></li><li>Hajipur <span>246.67</span></li><li>Sonipat <span>245.35</span></li></ol></article>
+   <article><h3>Full top-five severity ranking</h3><ol><li>Byrnihat <span>240.00</span></li><li>Begusarai <span>206.68</span></li><li>Delhi <span>206.42</span></li><li>Greater Noida <span>201.60</span></li><li>Sri Ganganagar <span>197.94</span></li></ol></article>
+  </div>
+ </div>
+
+ <div class="air-story">
+  <div class="air-story-head"><span>STORY B / PUBLIC-HEALTH CONTEXT</span><strong>Q7</strong></div>
+  <article class="air-analysis">
+   <span class="tag">Q7 · AQI & IDSP</span><h3>Exploratory AQI and disease-surveillance association</h3>
+   <p>The notebook merges the AQI and IDSP tables on state only, then calculates a correlation matrix for AQI value, disease cases and deaths. The saved coefficients are close to zero: AQI vs cases −0.007686 and AQI vs deaths 0.007785; cases vs deaths 0.069550.</p>
+   <div class="air-result"><b>Interpretation:</b> the saved correlation output does not show a meaningful linear association in this merged table. The join does not match exact dates or districts and can create repeated state-level combinations; it cannot establish exposure or pollution-related disease causation.</div>
+  </article>
+  <div class="air-table-wrap">
+   <table class="air-table">
+    <thead><tr><th>TOP DISEASE CATEGORY</th><th>CASES IN IDSP DATA</th><th>TOP DISEASE CATEGORY</th><th>CASES IN IDSP DATA</th></tr></thead>
+    <tbody>
+     <tr><td>Acute Diarrheal Disease</td><td>81,416</td><td>Food Poisoning</td><td>44,225</td></tr>
+     <tr><td>Dengue</td><td>20,838</td><td>Cholera</td><td>18,054</td></tr>
+     <tr><td>Malaria</td><td>10,956</td><td>Hepatitis A</td><td>10,506</td></tr>
+     <tr><td>Chickenpox</td><td>6,912</td><td>Mumps</td><td>6,019</td></tr>
+     <tr><td>Measles</td><td>5,295</td><td>Acute Gastroenteritis</td><td>3,936</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="air-small" style="margin-top:10px">Disease totals are independent IDSP summaries by disease name. They are not counts attributed to AQI exposure.</p>
+ </div>
+
+ <div class="air-story">
+  <div class="air-story-head"><span>STORY C / MOBILITY & MARKET INTELLIGENCE</span><strong>Q8–Q9</strong></div>
+  <div class="air-analysis-grid">
+   <article class="air-analysis"><span class="tag">Q8 · VEHICLE ASSOCIATION</span><h3>State-level AQI vs vehicle registrations</h3><p>AQI is averaged by state, vehicle registration values are summed by state, and the resulting state-level tables are merged for correlation and scatter-plot analysis.</p>
+    <div class="air-result"><b>Saved Pearson correlation: 0.1522.</b> This is a weak positive association in the analysed state-level data. Vehicle registrations are not direct emissions measurements and this result does not prove that vehicle growth caused pollution.</div>
+   </article>
+   <article class="air-analysis"><span class="tag">Q9 · EXPLORATORY SCORE</span><h3>Composite state-level opportunity score</h3><p>The notebook aggregates AQI, vehicle registrations, population, IDSP cases and deaths by state, merges the summaries and calculates a weighted score. The saved top-five state ranking is shown below.</p>
+    <div class="air-result"><b>Formula used:</b> AQI × 0.5 + vehicle count × 0.3 + population × 0.2. The inputs are not normalised, so the much larger vehicle/population scales dominate the score. It is an exploratory arithmetic score, not validated market size, revenue or forecast demand.</div>
+   </article>
+  </div>
+  <div class="air-rank">
+   <article><h3>Top five states by saved demand score</h3><ol><li>Uttar Pradesh <span>5.009M</span></li><li>Maharashtra <span>4.412M</span></li><li>Tamil Nadu <span>3.008M</span></li><li>Gujarat <span>2.770M</span></li><li>Karnataka <span>2.572M</span></li></ol></article>
+   <article><h3>Remaining states in saved top ten</h3><ol><li>Madhya Pradesh <span>2.210M</span></li><li>West Bengal <span>2.143M</span></li><li>Rajasthan <span>2.082M</span></li><li>Bihar <span>1.697M</span></li><li>Kerala <span>1.551M</span></li></ol></article>
+  </div>
+ </div>
+</section>
+
+<section class="air-section alt" id="findings">
+ <div class="section-wrap">
+  <p class="air-eyebrow">06 / KEY BUSINESS INSIGHTS</p>
+  <h2>What the analysis reveals <em>and what it does not.</em></h2>
+  <div class="air-insights">
+   <article class="air-insight"><span>01 / GEOGRAPHY</span><h3>Pollution varies by location</h3><p>Recent-period and full-period rankings identify different high- and lower-AQI areas. This supports regional investigation rather than assuming all markets behave alike.</p></article>
+   <article class="air-insight"><span>02 / POLLUTANTS</span><h3>Pollutant combinations differ</h3><p>The five-state comparison returns different top pollutant combinations by state. Product filtration priorities would need pollutant-specific and indoor-exposure evidence before selection.</p></article>
+   <article class="air-insight"><span>03 / SEASONALITY</span><h3>Late-year averages are higher</h3><p>November, January and December rank highest in the saved monthly average AQI output. This can inform a hypothesis for seasonal communication planning.</p></article>
+   <article class="air-insight"><span>04 / WEEKLY PATTERN</span><h3>Little weekday/weekend difference</h3><p>Metro averages are 108.715 on weekdays and 108.586 on weekends. The observed difference is negligible in this aggregated comparison.</p></article>
+   <article class="air-insight"><span>05 / HEALTH DATA</span><h3>Correlation is near zero here</h3><p>The state-only AQI–IDSP merge returns coefficients close to zero. Better aligned geographic and temporal data is required for a meaningful exposure study.</p></article>
+   <article class="air-insight"><span>06 / MOBILITY</span><h3>Vehicle association is weak</h3><p>The state-level AQI–vehicle correlation is 0.1522. Vehicle registration counts alone cannot explain local pollution levels or quantify emissions.</p></article>
+   <article class="air-insight"><span>07 / MARKET SCORE</span><h3>Raw scales dominate the score</h3><p>Population and vehicle totals operate at much larger numerical scales than AQI. The score ranking is therefore mainly a scale effect and needs redesign before use.</p></article>
+   <article class="air-insight"><span>08 / BUSINESS USE</span><h3>Research priorities, not a launch plan</h3><p>The outputs can help shortlist regions for deeper market research, but customer willingness to pay, competitor supply, pricing and household adoption are not measured here.</p></article>
+   <article class="air-insight"><span>09 / NEXT EVIDENCE</span><h3>Improve data alignment</h3><p>District/time matched health data, validated pollutant exposure data and normalised market indicators would strengthen future analysis.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section-wrap air-section" id="strategy">
+ <p class="air-eyebrow">07 / STRATEGIC RECOMMENDATIONS</p>
+ <h2>Translate analysis into <em>testable business next steps.</em></h2>
+ <div class="air-copy"><p>The recommendations below are proposed next steps informed by the analysis and the project brief. They are not completed company actions or proven commercial outcomes.</p></div>
+ <div class="air-two">
+  <article class="air-panel"><h3>Regional market research</h3><ul><li>Use AQI rankings to shortlist cities for a deeper, district-level pollution and customer study.</li><li>Validate urban population, household counts, income and residential/commercial segments.</li><li>Compare regional competition, retail availability, pricing and distribution costs.</li></ul></article>
+  <article class="air-panel"><h3>Product and filtration research</h3><ul><li>Evaluate HEPA and activated-carbon combinations against verified local pollutant profiles.</li><li>Investigate product sizing and filtration requirements for homes, offices and institutions.</li><li>Test the value of indoor AQI sensors and clear filter-replacement indicators with potential users.</li></ul></article>
+  <article class="air-panel"><h3>Seasonal communication</h3><ul><li>Use the monthly AQI pattern as a hypothesis for seasonal awareness campaigns.</li><li>Validate local pollution calendars before choosing campaign windows.</li><li>Communicate measured indoor-air benefits only when supported by product testing.</li></ul></article>
+  <article class="air-panel"><h3>Better business intelligence</h3><ul><li>Normalise indicators before constructing a composite opportunity score.</li><li>Incorporate verified market-size, pricing, competitor and household adoption data.</li><li>Build reproducible, time-aligned datasets before attempting forecasting or operational dashboards.</li></ul></article>
+ </div>
+</section>
+
+<section class="air-section alt" id="limitations">
+ <div class="section-wrap">
+  <p class="air-eyebrow">08 / ANALYTICAL LIMITATIONS & RESEARCH BOUNDARIES</p>
+  <h2>Strong analysis includes <em>clear boundaries.</em></h2>
+  <div class="air-two">
+   <article class="air-panel"><h3>Data integration and statistical limits</h3><ul><li>AQI and IDSP are merged on state only, without exact date or district matching. The join may multiply records and does not create independent exposure/outcome observations.</li><li>Source datasets have different time coverage and observation grains; state-level aggregation hides within-state variation.</li><li>Correlation does not establish causation. The health coefficients are near zero in the saved output, and the vehicle association is weak.</li><li>Missing IDSP cases/deaths are filled with zero; missing AQI, Vahan and population numeric values are median-filled. These choices can influence totals and averages.</li></ul></article>
+   <article class="air-panel"><h3>Market-score and implementation limits</h3><ul><li>The demand score combines raw AQI, vehicle and population values without normalisation; larger-scale counts dominate.</li><li>The score is not a validated market-size estimate, demand forecast, revenue projection or customer count.</li><li>The notebook does not implement a machine-learning forecasting model.</li><li>The repository confirms a Python notebook, data archives, README, presentation and project report. It does not contain a committed SQL script or PBIX dashboard.</li><li>The notebook uses local Windows file paths for CSV loading; those paths need adjustment for a different runtime environment.</li></ul></article>
+  </div>
+  <div class="air-note"><strong>PROPOSAL VS IMPLEMENTATION</strong><p>The proposal discusses SQL analysis, Power BI/Tableau dashboards, forecasting and broader KPI concepts as intended scope. The committed implementation that can be verified here is the Python notebook and its four source archives. This overview distinguishes those planned directions from completed work.</p></div>
+ </div>
+</section>
+
+<section class="section-wrap air-section" id="outcome">
+ <p class="air-eyebrow">09 / PROJECT OUTCOME</p>
+ <h2>From environmental records to <em>structured decision-support evidence.</em></h2>
+ <div class="air-copy"><p>The completed notebook demonstrates multi-source data profiling, cleaning and preprocessing, AQI ranking, pollutant comparison, monthly and weekday/weekend analysis, category classification, IDSP disease summaries, state-level association analysis and exploratory composite scoring. It turns four heterogeneous data domains into a documented set of nine analytical questions and a basis for more rigorous follow-up research.</p><p>The main business value is not a claim that the market has been measured. It is a repeatable analytical starting point for asking better regional questions, identifying evidence gaps and planning what data would be needed before product or expansion decisions are made.</p></div>
+ <div class="air-tags"><span>Multi-source data integration</span><span>Data cleaning</span><span>Exploratory data analysis</span><span>Time-based analysis</span><span>Correlation analysis</span><span>Data visualisation</span><span>Business interpretation</span><span>Responsible analytics</span></div>
+</section>
+
+<section class="air-section alt" id="resources">
+ <div class="section-wrap">
+  <p class="air-eyebrow">10 / PROJECT RESOURCES & TECHNOLOGY</p>
+  <h2>Explore the actual project <em>files and evidence.</em></h2>
+  <div class="air-copy"><p>The following links point to files verified in the AirPure Innovations GitHub repository. The repository includes the notebook, README, four source archives, presentation and project report.</p></div>
+  <div class="air-resource-grid">
+   <article class="air-resource"><strong>GitHub Repository</strong><p>Complete source repository and project structure.</p><a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></article>
+   <article class="air-resource"><strong>Jupyter Notebook</strong><p>101-cell Python analysis with saved outputs, charts and nine analytical questions.</p><a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis/blob/main/airpure_business_intelligence_analysis.ipynb" target="_blank" rel="noopener noreferrer">View notebook ↗</a></article>
+   <article class="air-resource"><strong>Project README</strong><p>Project summary, analytical scope, source archives and local review guidance.</p><a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read README ↗</a></article>
+   <article class="air-resource"><strong>Project Presentation</strong><p>Visual project presentation committed under the reports folder.</p><a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis/blob/main/reports/airpure_presentation.pdf" target="_blank" rel="noopener noreferrer">View presentation PDF ↗</a></article>
+   <article class="air-resource"><strong>Project Report</strong><p>Proposal and supporting project report document committed under reports.</p><a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis/blob/main/reports/airpure_project_report.pdf" target="_blank" rel="noopener noreferrer">Open project report PDF ↗</a></article>
+   <article class="air-resource"><strong>Python Requirements</strong><p>Repository dependency list for setting up the notebook environment.</p><a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis/blob/main/requirements.txt" target="_blank" rel="noopener noreferrer">View requirements ↗</a></article>
+  </div>
+  <h3 style="font:650 17px var(--display);margin:26px 0 10px;color:#edf4ef">Source dataset archives</h3>
+  <div class="air-tags">
+   <a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis/blob/main/aqi.zip" target="_blank" rel="noopener noreferrer">AQI data ZIP ↗</a>
+   <a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis/blob/main/idsp.zip" target="_blank" rel="noopener noreferrer">IDSP data ZIP ↗</a>
+   <a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis/blob/main/vahan.zip" target="_blank" rel="noopener noreferrer">Vahan data ZIP ↗</a>
+   <a href="https://github.com/codernav01/Airpure-Business-Intelligence-Analysis/blob/main/population_projection.zip" target="_blank" rel="noopener noreferrer">Population data ZIP ↗</a>
+  </div>
+  <div class="air-footer"><a href="index.html#airpure-project">← Back to AirPure project card</a><a href="index.html#work">Back to selected projects ↗</a></div>
+  <p class="air-small" style="margin-top:26px">AIRPURE INNOVATIONS · ENVIRONMENTAL & MARKET INTELLIGENCE · PYTHON / PANDAS / NUMPY / MATPLOTLIB / SEABORN</p>
+ </div>
+</section>
+</main>
+</body>
+</html>
