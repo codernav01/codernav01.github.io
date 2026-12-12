@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Navjot Singh">
+<meta name="description" content="Pharmacy Inventory & Business Intelligence Dashboard — a Power BI case study covering executive analysis, sales and customer insights, inventory and expiry monitoring, and stock availability.">
+<meta name="theme-color" content="#101214">
+<link rel="canonical" href="https://codernav01.github.io/pharmacy-inventory-business-intelligence.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pharmacy Inventory & Business Intelligence Dashboard | Navjot Singh">
+<meta property="og:description" content="Four Power BI report modules for pharmacy performance, sales, customers, expiry exposure and stock availability.">
+<meta property="og:url" content="https://codernav01.github.io/pharmacy-inventory-business-intelligence.html">
+<title>Pharmacy Inventory & Business Intelligence Dashboard | Navjot Singh</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--ph-mint:#9ed5bd;--ph-mint-bright:#bde8d1;--ph-teal:#5bb7a5;--ph-gold:#e3c58c;--ph-ink:#192d2b}
+.ph-hero{padding:76px 0 60px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 82% 16%,#326c5840,transparent 42%),radial-gradient(ellipse at 64% 95%,#6d573326,transparent 45%)}
+.ph-hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:center}
+.ph-eyebrow{font:10px var(--mono);letter-spacing:1.2px;color:var(--ph-mint)}
+.ph-status{display:inline-flex;align-items:center;gap:9px;margin:15px 0 0;padding:8px 11px;border:1px solid #496b5a;background:#1b2c27;color:#cce8d6;font:9px var(--mono);letter-spacing:.7px}
+.ph-status i{width:7px;height:7px;border-radius:50%;background:var(--ph-mint-bright);box-shadow:0 0 0 4px #bde8d120}
+.ph-hero h1{font:700 clamp(39px,5vw,65px)/1.04 var(--display);letter-spacing:-2.6px;margin:18px 0;max-width:780px}
+.ph-hero h1 em{font-style:normal;color:var(--ph-mint)}
+.ph-lead{max-width:720px;color:#bdc8c4;font-size:15px;line-height:1.9;margin:0}
+.ph-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.ph-meta span{font:9px var(--mono);letter-spacing:.45px;border:1px solid #445650;color:#d3ded8;padding:7px 9px}
+.ph-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+.ph-visual{min-height:345px;border:1px solid #46685a;border-radius:13px;position:relative;overflow:hidden;padding:22px;background:linear-gradient(145deg,#203b33,#172724 58%,#253d32);display:flex;align-items:center;justify-content:center}
+.ph-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#ffffff09 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#ffffff09 50%,transparent 50.2%);background-size:34px 34px;opacity:.55}
+.ph-orbit{position:absolute;width:270px;height:270px;border:1px solid #9ed5bd35;border-radius:50%;box-shadow:0 0 0 28px #9ed5bd09,0 0 0 58px #9ed5bd07}
+.ph-report{position:relative;z-index:2;width:100%;max-width:340px;padding:17px;background:#121d1beF;border:1px solid #70917d66;border-radius:9px;box-shadow:0 25px 60px #0008}
+.ph-report-head{display:flex;justify-content:space-between;gap:10px;font:8px var(--mono);letter-spacing:.8px;color:#bdd5c6}
+.ph-report h3{font:650 19px var(--display);margin:13px 0 4px;color:#f0f5ef}
+.ph-report p{font-size:9px;color:#9eada5;margin:0 0 13px}
+.ph-report-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ph-report-kpis div{padding:9px 7px;background:#23352e;border:1px solid #40574b;border-radius:5px}
+.ph-report-kpis small{display:block;font:7px var(--mono);color:#aabdb0;letter-spacing:.3px}
+.ph-report-kpis strong{display:block;font:700 17px var(--display);color:#e4f1e8;margin-top:5px}
+.ph-report-bars{display:grid;gap:8px;margin-top:14px}
+.ph-report-bars div{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px;font:7px var(--mono);color:#b7c8be}
+.ph-report-bars i{height:6px;border-radius:10px;background:linear-gradient(90deg,#558c73,#acd7b9)}
+.ph-visual-label{position:absolute;left:17px;right:17px;bottom:13px;display:flex;justify-content:space-between;gap:8px;color:#aecabd;font:8px var(--mono);letter-spacing:.7px}
+.ph-nav{position:sticky;top:76px;z-index:9;background:#111815ed;backdrop-filter:blur(12px);border-bottom:1px solid #34443c}
+.ph-nav-inner{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.ph-nav a{flex:0 0 auto;padding:7px 10px;border:1px solid #3a4b42;border-radius:4px;color:#c6d4cb;font:9px var(--mono)}
+.ph-nav a:hover{color:var(--ph-mint);border-color:var(--ph-mint)}
+.ph-section{padding:66px 0;border-bottom:1px solid var(--line)}
+.ph-section.alt{background:#171f1d}
+.ph-section h2{font:650 clamp(28px,3.3vw,42px)/1.12 var(--display);letter-spacing:-1.2px;margin:0 0 14px}
+.ph-section h2 em{font-style:normal;color:var(--ph-mint)}
+.ph-copy{max-width:950px;color:#bac5bf;font-size:13px;line-height:1.9}
+.ph-copy p{margin:0 0 13px}
+.ph-kicker{font:9px var(--mono);letter-spacing:1.1px;color:var(--ph-gold);margin-bottom:13px}
+.ph-note{padding:18px 21px;margin-top:20px;background:#222e29;border-left:3px solid var(--ph-gold)}
+.ph-note strong{display:block;font:9px var(--mono);letter-spacing:.8px;color:#ecd6a6;margin-bottom:7px}
+.ph-note p{font-size:11px;line-height:1.8;color:#c8d0ca;margin:0}
+.ph-module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.ph-module{padding:19px;background:#1c2924;border:1px solid #3b5045;border-radius:8px}
+.ph-module-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ph-module-top span{font:9px var(--mono);letter-spacing:.7px;color:var(--ph-mint)}
+.ph-module h3{font:650 19px var(--display);margin:10px 0 8px;color:#edf3ee}
+.ph-module p{font-size:11px;line-height:1.8;color:#b6c4bb;margin:0}
+.ph-module ul{padding-left:17px;margin:12px 0 0;color:#c5d1c9;font-size:10px;line-height:1.9}
+.ph-module-tag{border:1px solid #4d6558;border-radius:3px;padding:5px 7px;color:#d4e4d9!important;font-size:8px!important}
+.ph-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
+.ph-shot{margin:0;background:#1b2520;border:1px solid #3c4b42;border-radius:8px;overflow:hidden}
+.ph-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101613}
+.ph-shot figcaption{padding:12px 14px;color:#c4d0c8;font:9px var(--mono);letter-spacing:.45px}
+.ph-shot figcaption strong{display:block;font:650 14px var(--display);letter-spacing:0;color:#edf4ef;margin-bottom:4px}
+.ph-table-wrap{overflow-x:auto;border:1px solid #3a4c42;border-radius:8px;margin-top:20px}
+.ph-table{width:100%;min-width:650px;border-collapse:collapse;font-size:11px;color:#c3cec7}
+.ph-table th,.ph-table td{text-align:left;padding:12px 14px;border-bottom:1px solid #35443b;vertical-align:top;line-height:1.7}
+.ph-table th{font:9px var(--mono);letter-spacing:.6px;color:var(--ph-mint);background:#1b2923}
+.ph-table tr:last-child td{border-bottom:0}
+.ph-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.ph-flow article{padding:16px;background:#1c2924;border:1px solid #3b5045;border-radius:7px}
+.ph-flow b{display:block;font:9px var(--mono);color:var(--ph-mint)}
+.ph-flow strong{display:block;font:650 15px var(--display);margin:8px 0 5px;color:#edf3ee}
+.ph-flow p{font-size:10px;line-height:1.7;color:#b6c4bb;margin:0}
+.ph-resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:23px}
+.ph-resource{padding:18px;background:#1b2722;border:1px solid #3b4e43;border-radius:7px}
+.ph-resource strong{display:block;font:650 16px var(--display);color:#edf3ee}
+.ph-resource p{font-size:10px;line-height:1.7;color:#aebdb3;margin:7px 0 12px}
+.ph-resource a{font-size:10px;color:var(--ph-mint)}
+.ph-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.ph-tags span{padding:7px 9px;border:1px solid #40574a;color:#c7d9ce;font:8px var(--mono);letter-spacing:.4px}
+.ph-footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px}
+.ph-footer a{font-size:11px;color:var(--ph-mint)}
+.ph-small{color:#8fa198;font:9px var(--mono);letter-spacing:.35px}
+@media(max-width:900px){.ph-hero-grid{grid-template-columns:1fr}.ph-visual{max-width:620px}.ph-flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.ph-hero{padding-top:50px}.ph-section{padding:52px 0}.ph-module-grid,.ph-gallery,.ph-resource-grid{grid-template-columns:1fr}.ph-flow{grid-template-columns:1fr 1fr}.ph-visual{min-height:300px}.ph-nav{top:76px}.ph-footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+ <a class="brand" href="index.html" aria-label="Navjot Singh home">nav<span>.</span></a>
+ <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="#overview">Overview</a><a href="#modules">Modules</a><a href="#data">Data</a><a href="#workflow">Workflow</a><a href="#resources">Resources</a></nav>
+ <a class="header-resume" href="Navjot-Singh-Resume.pdf" target="_blank" rel="noopener">Resume <span>↗</span></a>
+</header>
+<main id="main">
+<section class="section-wrap ph-hero" id="top">
+ <div class="ph-hero-grid">
+  <div>
+   <p class="ph-eyebrow">HEALTHCARE OPERATIONS / BUSINESS INTELLIGENCE CASE STUDY</p>
+   <div class="ph-status"><i></i> POWER BI REPORT · PBIX FILE IN REPOSITORY</div>
+   <h1>Pharmacy Inventory & <em>Business Intelligence.</em></h1>
+   <p class="ph-lead">An interactive Power BI reporting project designed to bring pharmacy performance, sales and customer patterns, inventory expiry exposure, and stock availability into one operational view. The report is organized into four modules for management monitoring and follow-up analysis.</p>
+   <div class="ph-meta"><span>MICROSOFT POWER BI</span><span>POWER QUERY</span><span>DAX</span><span>MICROSOFT EXCEL</span><span>4 REPORT MODULES</span></div>
+   <div class="ph-actions"><a class="btn btn-primary" href="https://github.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/blob/main/dashboard/Pharmacy_Inventory_Business_Intelligence_Dashboard.pbix" target="_blank" rel="noopener noreferrer">Open Power BI file <span>↗</span></a><a class="btn btn-quiet" href="https://github.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard" target="_blank" rel="noopener noreferrer">Explore source repository <span>↗</span></a></div>
+  </div>
+  <div class="ph-visual" role="img" aria-label="Illustrative pharmacy business intelligence dashboard visual">
+   <div class="ph-orbit"></div>
+   <div class="ph-report">
+    <div class="ph-report-head"><span>PHARMACY / BUSINESS INTELLIGENCE</span><span>REPORT OVERVIEW</span></div>
+    <h3>Operations snapshot</h3><p>Executive monitoring · sales · inventory control</p>
+    <div class="ph-report-kpis"><div><small>REVENUE</small><strong>₹ —</strong></div><div><small>MEDICINES</small><strong>—</strong></div><div><small>STOCK ALERTS</small><strong>—</strong></div></div>
+    <div class="ph-report-bars"><div><span>Sales & customer</span><i style="width:88%"></i></div><div><span>Expiry monitoring</span><i style="width:69%"></i></div><div><span>Stock availability</span><i style="width:76%"></i></div></div>
+   </div>
+   <div class="ph-visual-label"><span>REPORT STRUCTURE / NOT KPI VALUES</span><span>POWER BI</span></div>
+  </div>
+ </div>
+</section>
+<nav class="ph-nav" aria-label="Project sections"><div class="section-wrap ph-nav-inner"><a href="#overview">Overview</a><a href="#modules">Dashboard modules</a><a href="#previews">Screenshots</a><a href="#data">Dataset & scope</a><a href="#workflow">BI workflow</a><a href="#validation">Validation</a><a href="#resources">Resources</a></div></nav>
+
+<section class="ph-section" id="overview">
+ <div class="section-wrap">
+  <p class="ph-kicker">01 / BUSINESS CONTEXT</p>
+  <h2>One report for four connected <em>operational questions.</em></h2>
+  <div class="ph-copy">
+   <p>Pharmacy operations need visibility across both commercial performance and medicine availability. Reviewing sales, customer activity, expiry exposure and replenishment exceptions in separate reports can make it difficult to connect day-to-day performance with inventory decisions.</p>
+   <p>This project organizes these themes into a Power BI report. The intended audience includes pharmacy owners, store managers and operations teams who need an overview of performance, a way to investigate patterns, and visibility into potential stock or expiry exceptions.</p>
+   <p>The repository includes the Power BI Desktop report file, a source Excel workbook and screenshots for the report overview and its four analytical pages. This portfolio overview describes the report structure and the questions each page is designed to support; it does not claim independently audited financial or operational outcomes.</p>
+  </div>
+  <div class="ph-note"><strong>READ THIS BEFORE INTERPRETING THE KPIs</strong><p>Revenue, profit, customer, expiry and stock measures are described in the project README as configured report indicators. Their underlying source tables, model relationships and DAX definitions need validation before the displayed values can be treated as verified business results. The supplied medicine master workbook alone does not prove all those metrics.</p></div>
+ </div>
+</section>
+
+<section class="ph-section alt" id="modules">
+ <div class="section-wrap">
+  <p class="ph-kicker">02 / REPORT ARCHITECTURE</p>
+  <h2>Four analytical modules. <em>One operating picture.</em></h2>
+  <div class="ph-copy"><p>The report is divided into four pages so users can move from a management-level summary into customer, sales and inventory detail.</p></div>
+  <div class="ph-module-grid">
+   <article class="ph-module"><div class="ph-module-top"><span>01 / MANAGEMENT VIEW</span><span class="ph-module-tag">EXECUTIVE</span></div><h3>Executive Analysis</h3><p>A high-level view of configured pharmacy performance indicators, designed to help decision-makers review the business before investigating individual categories or medicines.</p><ul><li>Revenue, profit and profit-margin indicators</li><li>Customer and transaction measures</li><li>Sales trends and product/category breakdowns</li><li>Manufacturer and medicine-level views</li></ul></article>
+   <article class="ph-module"><div class="ph-module-top"><span>02 / COMMERCIAL VIEW</span><span class="ph-module-tag">SALES + CUSTOMERS</span></div><h3>Sales & Customer Analysis</h3><p>Explores how sales are distributed across customers, medicines, days and time slots, with customer-focused views for deeper investigation.</p><ul><li>Average bill value and customer revenue</li><li>Medicine-level profit comparisons</li><li>Sales by day and time slot</li><li>Top and frequent customer analysis</li></ul></article>
+   <article class="ph-module"><div class="ph-module-top"><span>03 / INVENTORY RISK</span><span class="ph-module-tag">EXPIRY</span></div><h3>Inventory & Expiry Monitoring</h3><p>Focuses on expiry exposure and the possible financial implications of medicines approaching or passing their expiry date.</p><ul><li>Expired medicines and selected expiry windows</li><li>Inventory loss and potential revenue-at-risk indicators</li><li>Medicine-level expiry views</li><li>Category-level exposure monitoring</li></ul></article>
+   <article class="ph-module"><div class="ph-module-top"><span>04 / REPLENISHMENT VIEW</span><span class="ph-module-tag">STOCK CONTROL</span></div><h3>Low Stock & Out-of-Stock Monitoring</h3><p>Highlights stock availability exceptions and the products that may require operational review or replenishment action.</p><ul><li>Low-stock and out-of-stock counts</li><li>Reorder-level information</li><li>Medicine-level stock availability</li><li>Stock-status analysis</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="ph-section" id="previews">
+ <div class="section-wrap">
+  <p class="ph-kicker">03 / REPORT SCREENSHOTS</p>
+  <h2>Explore the dashboard <em>page by page.</em></h2>
+  <div class="ph-copy"><p>These images are the report screenshots committed in the project repository. They provide a visual reference for the report layout; open the PBIX file in Power BI Desktop to inspect measures, filters, relationships and interactions.</p></div>
+  <figure class="ph-shot" style="margin-top:23px"><img src="https://raw.githubusercontent.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/main/images/pharma_dashboard.png" alt="Pharmacy Inventory Business Intelligence dashboard overview" loading="lazy"><figcaption><strong>Dashboard overview</strong>Repository screenshot · overall report preview</figcaption></figure>
+  <div class="ph-gallery">
+   <figure class="ph-shot"><img src="https://raw.githubusercontent.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/main/images/executive%20analysis.png" alt="Executive Analysis report page" loading="lazy"><figcaption><strong>01 — Executive Analysis</strong>Management-level performance view</figcaption></figure>
+   <figure class="ph-shot"><img src="https://raw.githubusercontent.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/main/images/sales_Analysis.png" alt="Sales and Customer Analysis report page" loading="lazy"><figcaption><strong>02 — Sales & Customer Analysis</strong>Commercial and customer-level exploration</figcaption></figure>
+   <figure class="ph-shot"><img src="https://raw.githubusercontent.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/main/images/inventory_%26_expiry.png" alt="Inventory and Expiry Monitoring report page" loading="lazy"><figcaption><strong>03 — Inventory & Expiry Monitoring</strong>Expiry exposure and inventory-risk view</figcaption></figure>
+   <figure class="ph-shot"><img src="https://raw.githubusercontent.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/main/images/low_Stock.png" alt="Low Stock and Out of Stock Monitoring report page" loading="lazy"><figcaption><strong>04 — Low Stock & Out-of-Stock</strong>Availability and replenishment view</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="ph-section alt" id="data">
+ <div class="section-wrap">
+  <p class="ph-kicker">04 / DATA FOUNDATION & SCOPE</p>
+  <h2>What the source workbook <em>actually contains.</em></h2>
+  <div class="ph-copy"><p>The repository supplies an Excel workbook named <strong>chemist dataset.xlsx</strong>. The README documents it as a medicine master-data source, with fields describing medicine identity, price, manufacturer, type, pack size and composition.</p></div>
+  <div class="ph-table-wrap"><table class="ph-table"><thead><tr><th>FIELD</th><th>DOCUMENTED PURPOSE</th><th>ANALYTICAL USE</th></tr></thead><tbody>
+   <tr><td><code>id</code></td><td>Medicine identifier</td><td>Medicine-level reference key</td></tr>
+   <tr><td><code>name</code></td><td>Medicine name</td><td>Product lookup and grouping</td></tr>
+   <tr><td><code>price(₹)</code></td><td>Listed medicine price</td><td>Price reference; not proof of realised sales</td></tr>
+   <tr><td><code>Is_discontinued</code></td><td>Discontinuation indicator</td><td>Product status review</td></tr>
+   <tr><td><code>manufacturer_name</code></td><td>Manufacturer</td><td>Manufacturer-level grouping</td></tr>
+   <tr><td><code>type</code></td><td>Medicine type/category</td><td>Category segmentation</td></tr>
+   <tr><td><code>pack_size_label</code></td><td>Pack-size description</td><td>Pack-level classification</td></tr>
+   <tr><td><code>short_composition1/2</code></td><td>Composition descriptors</td><td>Composition-based reference analysis</td></tr>
+  </tbody></table></div>
+  <div class="ph-note"><strong>DATA-SCOPE LIMITATION</strong><p>The documented workbook fields do not establish transaction-level revenue, customer behaviour, payment methods, store locations, inventory quantities, reorder thresholds or expiry dates. Any dashboard page using those concepts must rely on additional source tables or separately documented data-generation logic. The README itself flags this gap and does not present numeric results as independently verified.</p></div>
+ </div>
+</section>
+
+<section class="ph-section" id="workflow">
+ <div class="section-wrap">
+  <p class="ph-kicker">05 / BUSINESS INTELLIGENCE WORKFLOW</p>
+  <h2>From source workbook to <em>interactive reporting.</em></h2>
+  <div class="ph-copy"><p>The technology stack documented in the repository follows a standard Power BI reporting workflow. The steps below describe the intended technical responsibilities; the exact transformations and measure definitions should be inspected in the PBIX model.</p></div>
+  <div class="ph-flow">
+   <article><b>01 / SOURCE</b><strong>Microsoft Excel</strong><p>Medicine master-data workbook used as a documented source input.</p></article>
+   <article><b>02 / PREPARE</b><strong>Power Query</strong><p>Import, shape, clean and prepare source tables for reporting.</p></article>
+   <article><b>03 / MODEL</b><strong>DAX & data model</strong><p>Define measures and model relationships; confirm every KPI's source and filter logic.</p></article>
+   <article><b>04 / PRESENT</b><strong>Power BI report</strong><p>Organize pages, visuals, slicers and navigation for business users.</p></article>
+  </div>
+  <div class="ph-tags"><span>POWER BI DESKTOP</span><span>POWER QUERY</span><span>DAX</span><span>EXCEL</span><span>DATA VISUALIZATION</span><span>BUSINESS REPORTING</span></div>
+ </div>
+</section>
+
+<section class="ph-section alt" id="validation">
+ <div class="section-wrap">
+  <p class="ph-kicker">06 / QUALITY & VALIDATION</p>
+  <h2>What must be checked before <em>business decisions.</em></h2>
+  <div class="ph-copy"><p>A dashboard can look complete while still containing assumptions or incomplete source coverage. The next validation pass should connect every displayed KPI to its source table and independently reproducible logic.</p></div>
+  <div class="ph-table-wrap"><table class="ph-table"><thead><tr><th>VALIDATION AREA</th><th>WHAT TO CHECK</th><th>WHY IT MATTERS</th></tr></thead><tbody>
+   <tr><td>Source coverage</td><td>Identify every table feeding each report page and document any generated or external data.</td><td>Prevents treating unsupported fields as measured facts.</td></tr>
+   <tr><td>Data model</td><td>Review relationships, cardinality, active/inactive joins and filter direction.</td><td>Reduces duplicate counting and misleading totals.</td></tr>
+   <tr><td>DAX measures</td><td>Inspect revenue, profit, margin, customer, expiry and stock formulas.</td><td>Confirms definitions and aggregation logic.</td></tr>
+   <tr><td>Inventory logic</td><td>Validate stock on hand, reorder thresholds, expiry dates and units of measure.</td><td>Supports safe replenishment and expiry reporting.</td></tr>
+   <tr><td>Reconciliation</td><td>Compare report totals with independently calculated source-data results.</td><td>Establishes trust in headline KPIs.</td></tr>
+   <tr><td>Interactions</td><td>Test slicers, cross-filter behaviour, date filters and page-level filters.</td><td>Ensures users can interpret the report consistently.</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section class="ph-section" id="resources">
+ <div class="section-wrap">
+  <p class="ph-kicker">07 / PROJECT FILES & RESOURCES</p>
+  <h2>Inspect the actual <em>implementation files.</em></h2>
+  <div class="ph-copy"><p>The links below point to files and folders verified in the public GitHub repository. The PBIX file is the interactive report artifact; screenshots are provided for quick review.</p></div>
+  <div class="ph-resource-grid">
+   <article class="ph-resource"><strong>Power BI Desktop file (.pbix)</strong><p>Open the report in Power BI Desktop to inspect the model, measures, report pages and interactions.</p><a href="https://github.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/blob/main/dashboard/Pharmacy_Inventory_Business_Intelligence_Dashboard.pbix" target="_blank" rel="noopener noreferrer">Open PBIX file ↗</a></article>
+   <article class="ph-resource"><strong>Project README</strong><p>Project overview, module descriptions, data-scope caveat, technologies and validation notes.</p><a href="https://github.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read README ↗</a></article>
+   <article class="ph-resource"><strong>Source Excel workbook</strong><p>Medicine master-data workbook documented in the repository.</p><a href="https://github.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/blob/main/data/chemist%20dataset.xlsx" target="_blank" rel="noopener noreferrer">View source workbook ↗</a></article>
+   <article class="ph-resource"><strong>Dashboard screenshots</strong><p>Four individual page screenshots and the overall dashboard preview.</p><a href="https://github.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/tree/main/images" target="_blank" rel="noopener noreferrer">Browse image assets ↗</a></article>
+  </div>
+  <div class="ph-footer"><a href="index.html#pharmacy-inventory-project">← Back to Pharmacy project card</a><a href="index.html#work">Back to selected projects ↗</a><a href="https://github.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard" target="_blank" rel="noopener noreferrer">Open GitHub repository ↗</a></div>
+  <p class="ph-small" style="margin-top:25px">PHARMACY INVENTORY & BUSINESS INTELLIGENCE · POWER BI / POWER QUERY / DAX / EXCEL</p>
+ </div>
+</section>
+</main>
+</body>
+</html>
