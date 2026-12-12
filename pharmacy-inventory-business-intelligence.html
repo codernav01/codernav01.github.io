@@ -88,7 +88,56 @@
 .ph-footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px}
 .ph-footer a{font-size:11px;color:var(--ph-mint)}
 .ph-small{color:#8fa198;font:9px var(--mono);letter-spacing:.35px}
+
+/* Rich hero dashboard preview + subtle motion */
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+.ph-scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ph-teal),var(--ph-mint-bright));z-index:1000;box-shadow:0 0 12px #9ed5bd66}
+.ph-visual-rich{min-height:430px;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#467b6040,transparent 60%),linear-gradient(145deg,#203b33,#172724 58%,#253d32)}
+.ph-visual-rich:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #9ed5bd1c;border-radius:50%;animation:ph-orbit 28s linear infinite}
+.ph-orbit{animation:ph-pulse 5s ease-in-out infinite}
+.ph-report-rich{max-width:390px;padding:19px;transition:transform .35s ease,border-color .35s ease;animation:ph-card-in .8s both}
+.ph-report-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px}
+.ph-report-title h3{font-size:25px;margin:5px 0 2px}
+.ph-view-kicker{font:8px var(--mono);letter-spacing:.8px;color:var(--ph-mint)}
+.ph-page-count{font:700 21px var(--display);color:#e5f2e9;white-space:nowrap}
+.ph-page-count i{font:10px var(--mono);color:#81988b;font-style:normal}
+.ph-report-rich>p{font-size:10px;line-height:1.7;color:#afc0b4;min-height:34px;margin:8px 0 14px}
+.ph-live-dot{color:var(--ph-mint-bright)}
+.ph-mini-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ph-mini-kpis div{padding:10px 8px;background:#23352e;border:1px solid #40574b;border-radius:5px;min-width:0}
+.ph-mini-kpis small{display:block;font:7px var(--mono);color:#aabdb0;letter-spacing:.35px}
+.ph-mini-kpis b{display:block;font:600 12px var(--display);color:#e4f1e8;margin-top:6px}
+.ph-focus{margin-top:12px;padding:11px 12px;background:#1a2b24;border-left:2px solid var(--ph-mint)}
+.ph-focus span{display:block;font:7px var(--mono);letter-spacing:.7px;color:#9bb5a4}
+.ph-focus strong{display:block;font:600 11px var(--display);line-height:1.55;color:#e0eee4;margin-top:5px}
+.ph-report-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px}
+.ph-report-tabs button{border:1px solid #41584a;border-radius:4px;background:#1a2922;color:#b9c9bd;padding:8px 3px;font:7px var(--mono);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.ph-report-tabs button:hover,.ph-report-tabs button.is-active{background:#345744;border-color:#9ed5bd;color:#f0fff4}
+.ph-report-tabs button:focus-visible{outline:2px solid var(--ph-mint-bright);outline-offset:2px}
+.ph-visual-label{font-size:7px}
+.ph-module,.ph-resource,.ph-flow article,.ph-shot,.ph-insight-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.ph-module:hover,.ph-resource:hover,.ph-flow article:hover,.ph-insight-card:hover{transform:translateY(-5px);border-color:#729a7e;box-shadow:0 14px 34px #0003}
+.ph-shot:hover{border-color:#7ca88b;box-shadow:0 12px 30px #0003}
+.ph-section{position:relative}
+.ph-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.ph-reveal.is-visible{opacity:1;transform:translateY(0)}
+.ph-stagger>*{transition-delay:var(--ph-delay,0ms)}
+.ph-insight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:24px}
+.ph-insight-card{padding:20px;background:#1c2924;border:1px solid #3b5045;border-radius:8px}
+.ph-insight-card span{font:9px var(--mono);letter-spacing:.7px;color:var(--ph-mint)}
+.ph-insight-card h3{font:650 18px var(--display);margin:9px 0;color:#edf3ee}
+.ph-insight-card p{font-size:11px;line-height:1.8;color:#b6c4bb;margin:0}
+.ph-insight-card small{display:block;margin-top:12px;color:#e3c58c;font:8px var(--mono);letter-spacing:.55px}
+.ph-back-top{position:fixed;right:22px;bottom:22px;z-index:30;width:42px;height:42px;border:1px solid #668b74;border-radius:50%;background:#1b3028eF;color:#dff1e5;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.ph-back-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.ph-back-top:hover{background:#345744}
+@keyframes ph-pulse{0%,100%{transform:scale(.96);opacity:.7}50%{transform:scale(1.04);opacity:1}}
+@keyframes ph-orbit{to{transform:rotate(360deg)}}
+@keyframes ph-card-in{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:900px){.ph-hero-grid{grid-template-columns:1fr}.ph-visual{max-width:620px}.ph-flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.ph-visual-rich{min-height:405px}.ph-report-rich{padding:15px}.ph-report-title h3{font-size:21px}.ph-report-tabs button{font-size:6px;padding:8px 1px}.ph-insight-grid{grid-template-columns:1fr}.ph-back-top{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph-orbit,.ph-visual-rich:after,.ph-report-rich{animation:none}.ph-reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
 @media(max-width:650px){.ph-hero{padding-top:50px}.ph-section{padding:52px 0}.ph-module-grid,.ph-gallery,.ph-resource-grid{grid-template-columns:1fr}.ph-flow{grid-template-columns:1fr 1fr}.ph-visual{min-height:300px}.ph-nav{top:76px}.ph-footer{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
@@ -110,19 +159,26 @@
    <div class="ph-meta"><span>MICROSOFT POWER BI</span><span>POWER QUERY</span><span>DAX</span><span>MICROSOFT EXCEL</span><span>4 REPORT MODULES</span></div>
    <div class="ph-actions"><a class="btn btn-primary" href="https://github.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard/blob/main/dashboard/Pharmacy_Inventory_Business_Intelligence_Dashboard.pbix" target="_blank" rel="noopener noreferrer">Open Power BI file <span>↗</span></a><a class="btn btn-quiet" href="https://github.com/codernav01/Pharmacy-Inventory-Business-Intelligence-Dashboard" target="_blank" rel="noopener noreferrer">Explore source repository <span>↗</span></a></div>
   </div>
-  <div class="ph-visual" role="img" aria-label="Illustrative pharmacy business intelligence dashboard visual">
+  <div class="ph-visual ph-visual-rich" aria-label="Interactive preview of the four pharmacy report modules">
    <div class="ph-orbit"></div>
-   <div class="ph-report">
-    <div class="ph-report-head"><span>PHARMACY / BUSINESS INTELLIGENCE</span><span>REPORT OVERVIEW</span></div>
-    <h3>Operations snapshot</h3><p>Executive monitoring · sales · inventory control</p>
-    <div class="ph-report-kpis"><div><small>REVENUE</small><strong>₹ —</strong></div><div><small>MEDICINES</small><strong>—</strong></div><div><small>STOCK ALERTS</small><strong>—</strong></div></div>
-    <div class="ph-report-bars"><div><span>Sales & customer</span><i style="width:88%"></i></div><div><span>Expiry monitoring</span><i style="width:69%"></i></div><div><span>Stock availability</span><i style="width:76%"></i></div></div>
+   <div class="ph-report ph-report-rich">
+    <div class="ph-report-head"><span>PHARMACY / BUSINESS INTELLIGENCE</span><span class="ph-live-dot">● REPORT MAP</span></div>
+    <div class="ph-report-title"><div><small class="ph-view-kicker" id="phViewKicker">01 / MANAGEMENT VIEW</small><h3 id="phViewTitle">Executive Analysis</h3></div><span class="ph-page-count" id="phPageCount">01 <i>/ 04</i></span></div>
+    <p id="phViewDescription">Start with the high-level picture, then move into the business areas that need attention.</p>
+    <div class="ph-mini-kpis" id="phMiniKpis"><div><small>PERFORMANCE</small><b>Overview</b></div><div><small>SALES</small><b>Trends</b></div><div><small>PRODUCTS</small><b>Mix</b></div></div>
+    <div class="ph-focus"><span>WHAT THIS PAGE HELPS EXPLORE</span><strong id="phViewFocus">Revenue · profit · customers · transactions</strong></div>
+    <div class="ph-report-tabs" role="group" aria-label="Choose a dashboard module">
+     <button type="button" class="is-active" data-view="0" aria-pressed="true">01 Executive</button>
+     <button type="button" data-view="1" aria-pressed="false">02 Sales</button>
+     <button type="button" data-view="2" aria-pressed="false">03 Expiry</button>
+     <button type="button" data-view="3" aria-pressed="false">04 Stock</button>
+    </div>
    </div>
-   <div class="ph-visual-label"><span>REPORT STRUCTURE / NOT KPI VALUES</span><span>POWER BI</span></div>
+   <div class="ph-visual-label"><span>INTERACTIVE REPORT MAP · NOT LIVE KPI DATA</span><span>POWER BI</span></div>
   </div>
  </div>
 </section>
-<nav class="ph-nav" aria-label="Project sections"><div class="section-wrap ph-nav-inner"><a href="#overview">Overview</a><a href="#modules">Dashboard modules</a><a href="#previews">Screenshots</a><a href="#data">Dataset & scope</a><a href="#workflow">BI workflow</a><a href="#validation">Validation</a><a href="#resources">Resources</a></div></nav>
+<nav class="ph-nav" aria-label="Project sections"><div class="section-wrap ph-nav-inner"><a href="#overview">Overview</a><a href="#modules">Dashboard modules</a><a href="#decision-use">Business use</a><a href="#previews">Screenshots</a><a href="#data">Dataset & scope</a><a href="#workflow">BI workflow</a><a href="#validation">Validation</a><a href="#resources">Resources</a></div></nav>
 
 <section class="ph-section" id="overview">
  <div class="section-wrap">
@@ -147,6 +203,20 @@
    <article class="ph-module"><div class="ph-module-top"><span>02 / COMMERCIAL VIEW</span><span class="ph-module-tag">SALES + CUSTOMERS</span></div><h3>Sales & Customer Analysis</h3><p>Explores how sales are distributed across customers, medicines, days and time slots, with customer-focused views for deeper investigation.</p><ul><li>Average bill value and customer revenue</li><li>Medicine-level profit comparisons</li><li>Sales by day and time slot</li><li>Top and frequent customer analysis</li></ul></article>
    <article class="ph-module"><div class="ph-module-top"><span>03 / INVENTORY RISK</span><span class="ph-module-tag">EXPIRY</span></div><h3>Inventory & Expiry Monitoring</h3><p>Focuses on expiry exposure and the possible financial implications of medicines approaching or passing their expiry date.</p><ul><li>Expired medicines and selected expiry windows</li><li>Inventory loss and potential revenue-at-risk indicators</li><li>Medicine-level expiry views</li><li>Category-level exposure monitoring</li></ul></article>
    <article class="ph-module"><div class="ph-module-top"><span>04 / REPLENISHMENT VIEW</span><span class="ph-module-tag">STOCK CONTROL</span></div><h3>Low Stock & Out-of-Stock Monitoring</h3><p>Highlights stock availability exceptions and the products that may require operational review or replenishment action.</p><ul><li>Low-stock and out-of-stock counts</li><li>Reorder-level information</li><li>Medicine-level stock availability</li><li>Stock-status analysis</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="ph-section alt" id="decision-use">
+ <div class="section-wrap">
+  <p class="ph-kicker">03 / HOW TEAMS CAN USE THE REPORT</p>
+  <h2>From dashboard views to <em>operational questions.</em></h2>
+  <div class="ph-copy"><p>The report pages are designed to support a sequence of practical reviews. These are intended use cases based on the dashboard structure, not claims that the source workbook proves each outcome.</p></div>
+  <div class="ph-insight-grid ph-stagger">
+   <article class="ph-insight-card" style="--ph-delay:0ms"><span>01 / REVIEW PERFORMANCE</span><h3>What is changing across the business?</h3><p>Begin with executive indicators and trend views. Use category, medicine and manufacturer breakdowns to identify where a deeper review may be needed.</p><small>EXECUTIVE ANALYSIS → INVESTIGATE TRENDS</small></article>
+   <article class="ph-insight-card" style="--ph-delay:80ms"><span>02 / UNDERSTAND SALES</span><h3>Which products and customer groups stand out?</h3><p>Move from overall sales patterns to customer and medicine-level comparisons, then examine day and time-slot patterns where supporting transaction data exists.</p><small>SALES & CUSTOMER → COMPARE SEGMENTS</small></article>
+   <article class="ph-insight-card" style="--ph-delay:160ms"><span>03 / MONITOR EXPIRY</span><h3>Where could expiry exposure require attention?</h3><p>Review medicines by expiry window and category, then validate the underlying expiry dates, quantities and valuation logic before estimating potential loss.</p><small>INVENTORY & EXPIRY → VERIFY RISK</small></article>
+   <article class="ph-insight-card" style="--ph-delay:240ms"><span>04 / PLAN REPLENISHMENT</span><h3>Which stock exceptions need follow-up?</h3><p>Use low-stock and out-of-stock views to shortlist items for review. Reorder actions should be based on verified stock-on-hand, demand and replenishment rules.</p><small>STOCK MONITORING → REVIEW REORDER NEEDS</small></article>
   </div>
  </div>
 </section>
@@ -232,5 +302,44 @@
  </div>
 </section>
 </main>
+<div class="ph-scroll-progress" id="phScrollProgress" aria-hidden="true"></div>
+<button class="ph-back-top" id="phBackTop" type="button" aria-label="Back to top">↑</button>
+<script>
+(function(){
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const views=[
+  {kicker:'01 / MANAGEMENT VIEW',title:'Executive Analysis',desc:'Start with the high-level picture, then move into the business areas that need attention.',focus:'Revenue · profit · customers · transactions',kpis:[['PERFORMANCE','Overview'],['SALES','Trends'],['PRODUCTS','Mix']]},
+  {kicker:'02 / COMMERCIAL VIEW',title:'Sales & Customer',desc:'Explore customer-level sales patterns, medicine comparisons and time-based activity.',focus:'Average bill · customer revenue · medicine profit',kpis:[['CUSTOMERS','Segments'],['MEDICINES','Compare'],['TIME','Patterns']]},
+  {kicker:'03 / INVENTORY RISK',title:'Expiry Monitoring',desc:'Review expiry windows and medicine-level exposure, subject to verified date and stock data.',focus:'Expired items · expiry windows · risk review',kpis:[['EXPIRY','Windows'],['MEDICINES','Exposure'],['VALUE','Validate']]},
+  {kicker:'04 / REPLENISHMENT VIEW',title:'Stock Availability',desc:'Surface low-stock and out-of-stock exceptions for operational follow-up.',focus:'Low stock · out of stock · reorder levels',kpis:[['LOW STOCK','Review'],['NO STOCK','Flag'],['REORDER','Check']]}
+ ];
+ const buttons=[...document.querySelectorAll('[data-view]')];
+ function showView(index){
+  const v=views[index]; if(!v)return;
+  document.getElementById('phViewKicker').textContent=v.kicker;
+  document.getElementById('phViewTitle').textContent=v.title;
+  document.getElementById('phViewDescription').textContent=v.desc;
+  document.getElementById('phViewFocus').textContent=v.focus;
+  document.getElementById('phPageCount').innerHTML=String(index+1).padStart(2,'0')+' <i>/ 04</i>';
+  document.getElementById('phMiniKpis').innerHTML=v.kpis.map(k=>'<div><small>'+k[0]+'</small><b>'+k[1]+'</b></div>').join('');
+  buttons.forEach((b,i)=>{b.classList.toggle('is-active',i===index);b.setAttribute('aria-pressed',i===index?'true':'false')});
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>showView(Number(b.dataset.view))));
+ const progress=document.getElementById('phScrollProgress'),back=document.getElementById('phBackTop');
+ function onScroll(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+  back.classList.toggle('is-visible',window.scrollY>520);
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ back.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+ if(!reduced&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.ph-section,.ph-module,.ph-shot,.ph-flow article,.ph-resource,.ph-insight-card').forEach(el=>{el.classList.add('ph-reveal');observer.observe(el)});
+ }
+})();
+</script>
 </body>
 </html>
